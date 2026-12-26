@@ -85,6 +85,62 @@ const questionSource = [
     options: ['The site is trustworthy', 'The domain name is bound to a public key and signed by a trusted CA', 'The page will load quickly', 'The connection cannot be intercepted by anyone'],
     answer: 1,
     why: 'A certificate ties a name to a key and is vouched for by a CA. It proves identity — not that the site itself is honest.'
+  },
+  {
+    topic: 'DHCP',
+    q: 'A laptop shows the address 169.254.17.203. What does that tell you?',
+    options: ['It has a public address', 'No DHCP server answered', 'The DNS server is down', 'It is connected to a VPN'],
+    answer: 1,
+    why: 'Systems pick a random address in 169.254.0.0/16 when DHCP fails. It works only on the local link.'
+  },
+  {
+    topic: 'ICMP',
+    q: 'How does traceroute find the routers along a path?',
+    options: ['It asks the DNS server', 'It reads the routing table of the first router', 'It sends packets with increasing TTL and collects the errors', 'It broadcasts an ARP request'],
+    answer: 2,
+    why: 'Each router that brings the TTL to zero replies with “time exceeded” and so reveals its address.'
+  },
+  {
+    topic: 'MTU',
+    q: 'Small pages load, but large ones hang. What is a likely cause?',
+    options: ['A firewall blocks the ICMP message “packet too big”', 'The MAC address is wrong', 'The server has no DNS name', 'The TTL is too high'],
+    answer: 0,
+    why: 'Without that message the sender never learns that its large packets are being dropped, so it keeps sending them.'
+  },
+  {
+    topic: 'IPv6',
+    q: 'Which is the correct short form of 2001:0db8:0000:0000:0000:0000:0000:0010?',
+    options: ['2001:db8::1', '2001:db8::10', '2001:db8::0:0::10', '2001:0db8:10'],
+    answer: 1,
+    why: 'Leading zeros in a group may go, trailing ones may not, and :: may appear only once.'
+  },
+  {
+    topic: 'NAT',
+    q: 'Two laptops behind one router open the same website. How does the router tell the replies apart?',
+    options: ['By the MAC address in the reply', 'By the public port number it gave each connection', 'By the TTL', 'It sends every reply to both laptops'],
+    answer: 1,
+    why: 'The translation table maps each public port back to one private address and port.'
+  },
+  {
+    topic: 'Congestion control',
+    q: 'What does classic TCP do after three duplicate ACKs?',
+    options: ['It closes the connection', 'It doubles its window', 'It resends the missing segment and halves its window', 'It switches to UDP'],
+    answer: 2,
+    why: 'Duplicate ACKs show that packets still arrive, so TCP repairs the gap at once and slows down only by half.'
+  },
+  {
+    topic: 'Performance',
+    q: 'A small page on a distant server loads slowly on a 1 Gbps line. What helps most?',
+    options: ['A 2 Gbps line', 'A copy of the page closer to the user', 'Larger packets', 'A lower TTL'],
+    answer: 1,
+    why: 'The time goes into round trips, not into transferring bytes. A closer copy makes every round trip shorter.'
+  },
+  {
+    topic: 'Performance',
+    q: 'A 1 Gbps path has a round trip of 100 ms. How much data must be in flight to fill it?',
+    options: ['1 KB', '64 KB', '12.5 MB', '1 GB'],
+    answer: 2,
+    why: 'Bandwidth × delay: 1,000,000,000 bits/s × 0.1 s = 100,000,000 bits = 12.5 MB.'
   }
 ];
 

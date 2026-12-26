@@ -4,10 +4,10 @@ An interactive, animated course that makes **computer networking** concepts visi
 
 ## What you get
 
-- **12 lessons / 6 chapters / 74 steps** covering the network from the link layer up to a complete web request.
-- **Five custom scene engines**: isometric topologies, OSI/TCP-IP stacks, encapsulation animations, an interactive subnet explorer, and message-sequence diagrams.
+- **18 lessons / 6 chapters / 112 steps** covering the network from the link layer up to a complete web request.
+- **Seven custom scene engines**: isometric topologies, OSI/TCP-IP stacks, encapsulation animations, message-sequence diagrams, and three interactive ones: a subnet explorer, a TCP congestion-window graph and a throughput calculator.
 - **Playground** — a Packet Lab where you choose destination, protocol and TTL, then watch each hop, NAT, TTL expiry and the packet inspector update.
-- **Exercises** — 12 multiple-choice questions with immediate explanations and a persisted best score.
+- **Exercises** — 20 multiple-choice questions with immediate explanations and a persisted best score.
 - **Reference** — searchable ports, CIDR table, OSI ↔ TCP/IP mapping, useful formulas, commands and a glossary.
 - **Search palette** (`Ctrl`/`Cmd` + `K`) across all lessons, every step and every page.
 - Responsive layout, reduced-motion support, keyboard navigation and light/dark themes.
@@ -35,8 +35,8 @@ npm run preview
 | --- | --- |
 | Foundations | What Is a Network? · The OSI & TCP/IP Models · Packets, Frames & Encapsulation |
 | The Link Layer | Ethernet & Switching · ARP |
-| The Network Layer | IP Addressing & Subnets · Routing |
-| The Transport Layer | TCP vs UDP · TCP: Handshake, Reliability & Teardown |
+| The Network Layer | IP Addressing & Subnets · DHCP · Routing · ICMP, Ping, Traceroute & MTU · IPv6 |
+| The Transport Layer | TCP vs UDP · NAT & Port Forwarding · TCP: Handshake, Reliability & Teardown · TCP Congestion Control · Performance |
 | The Application Layer · Capstone | DNS · HTTP & TLS · Life of a Web Request |
 
 ## Keyboard
@@ -65,10 +65,10 @@ net-visualized/
 │   ├── lib/                     icons, storage, text formatting, hash router
 │   ├── data/
 │   │   ├── index.js             chapters, lessons, helpers
-│   │   ├── lessons/*.js         the 12 lessons as declarative data
+│   │   ├── lessons/*.js         the 18 lessons as declarative data
 │   │   ├── quiz.js              exercise questions
 │   │   └── glossary.js          reference tables and glossary
-│   ├── scenes/                  topology, stack, encap, subnet, sequence engines
+│   ├── scenes/                  topology, stack, encap, subnet, sequence, cwnd, throughput engines
 │   └── views/                   tutorials, playground, exercises, reference
 └── docs/REVERSE_ENGINEERING.md   findings from studying the reference site
 ```

@@ -3,6 +3,8 @@ import { mountStack } from './stack.js';
 import { mountEncap } from './encap.js';
 import { mountSubnet } from './subnet.js';
 import { mountSequence } from './sequence.js';
+import { mountCwnd } from './cwnd.js';
+import { mountThroughput } from './throughput.js';
 
 /** Mounts one declarative scene into `container` and returns { update(t), duration, animated }. */
 export function mountScene(container, scene) {
@@ -14,6 +16,8 @@ export function mountScene(container, scene) {
     case 'encap': return mountEncap(container, spec);
     case 'subnet': return mountSubnet(container, spec);
     case 'sequence': return mountSequence(container, spec);
+    case 'cwnd': return mountCwnd(container, spec);
+    case 'throughput': return mountThroughput(container, spec);
     default: return mountTopology(container, spec);
   }
 }

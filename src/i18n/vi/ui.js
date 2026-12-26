@@ -26,7 +26,7 @@ const shell = {
   'Playground · build and send a packet': 'Thực hành · tạo và gửi một packet',
   'Interactive': 'Tương tác',
   'Quiz yourself with instant feedback': 'Tự kiểm tra, có phản hồi ngay',
-  '12 questions': '12 câu hỏi',
+  '{n} questions': '{n} câu hỏi',
   'Ports, prefixes, glossary and commands': 'Port, prefix, thuật ngữ và lệnh',
   'Cheat sheets': 'Bảng tra nhanh',
   'Course': 'Khóa học',
@@ -229,6 +229,47 @@ const sequence = {
   'MESSAGE SEQUENCE': 'TRÌNH TỰ THÔNG ĐIỆP'
 };
 
+const graphs = {
+  'Slow start — doubling': 'Slow start — nhân đôi',
+  'Congestion avoidance — one more per round trip': 'Congestion avoidance — thêm một mỗi vòng',
+  'Loss — back off': 'Mất gói — lùi lại',
+  'INTERACTIVE · CONGESTION WINDOW': 'TƯƠNG TÁC · CỬA SỔ TẮC NGHẼN',
+  'How much TCP dares to send': 'TCP dám gửi bao nhiêu',
+  'How the loss is noticed': 'Cách phát hiện mất gói',
+  'Duplicate ACKs': 'ACK trùng lặp',
+  'Timeout': 'Timeout',
+  'Time, in round trips': 'Thời gian, tính bằng vòng khứ hồi',
+  'Path can hold': 'Đường truyền chứa được',
+  'Average window': 'Cửa sổ trung bình',
+  'Losses in {n} round trips': 'Số lần mất gói trong {n} vòng',
+  'Share of the path used': 'Tỉ lệ đường truyền được dùng',
+  'Segments in flight': 'Segment đang trên đường',
+  'queue full: {n} segments': 'hàng đợi đầy: {n} segment',
+  '{n} segments': '{n} segment',
+  'Congestion window over {rounds} round trips: average {average} segments, {losses} losses': 'Cửa sổ tắc nghẽn qua {rounds} vòng khứ hồi: trung bình {average} segment, {losses} lần mất gói',
+  'Round trip {round} · window {n} · {phase}': 'Vòng {round} · cửa sổ {n} · {phase}',
+  'Same city': 'Cùng thành phố',
+  'Another continent': 'Lục địa khác',
+  'Weak Wi-Fi': 'Wi-Fi yếu',
+  'Satellite': 'Vệ tinh',
+  'Bandwidth': 'Băng thông',
+  'Window ÷ RTT': 'Cửa sổ ÷ RTT',
+  'Packet loss': 'Mất gói',
+  'Round trip': 'Khứ hồi',
+  'TCP window': 'Cửa sổ TCP',
+  'INTERACTIVE · WHAT LIMITS THE SPEED?': 'TƯƠNG TÁC · ĐIỀU GÌ GIỚI HẠN TỐC ĐỘ?',
+  'The lowest of three limits wins': 'Giới hạn thấp nhất trong ba sẽ thắng',
+  'Example connections': 'Các kết nối mẫu',
+  'Real throughput': 'Throughput thật',
+  'Fetch a 50 KB page': 'Tải một trang 50 KB',
+  'Download 100 MB': 'Tải 100 MB',
+  'no limit': 'không giới hạn',
+  'The link itself is the limit. Only here does buying more bandwidth help.': 'Chính liên kết là giới hạn. Chỉ trong trường hợp này mua thêm băng thông mới có ích.',
+  'The sender keeps stopping to wait for ACKs. A larger window or a closer server helps; more bandwidth does not.': 'Bên gửi cứ phải dừng lại chờ ACK. Cửa sổ lớn hơn hoặc máy chủ gần hơn sẽ có ích; thêm băng thông thì không.',
+  'Every loss makes TCP slow down. Fix the loss first; more bandwidth does not help.': 'Mỗi lần mất gói làm TCP chậm lại. Hãy xử lý mất gói trước; thêm băng thông không có ích.',
+  'Waiting for round trips makes up <b>{share}%</b> of the small page.': 'Việc chờ các vòng khứ hồi chiếm <b>{share}%</b> thời gian tải trang nhỏ.'
+};
+
 const topology = {
   /* scenes/iso.js */
   'Animated network diagram': 'Sơ đồ mạng động'
@@ -346,4 +387,4 @@ const reference = {
   'Search reference': 'Tìm trong trang tra cứu'
 };
 
-export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...topology, ...playground, ...exercises, ...reference };
+export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...topology, ...playground, ...exercises, ...reference };

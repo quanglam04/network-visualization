@@ -36,6 +36,27 @@ const dnsChain = (opts = {}) => ({
   flows: opts.flows || [], notes: opts.notes || []
 });
 
+/* The resolver asks every server itself; the servers never talk to each other. */
+const dnsIterative = (() => {
+  const at = { laptop: [-330, 25], resolver: [-90, 25], root: [150, -120], tld: [270, 30], auth: [150, 180] };
+  const ask = (id, i) => [
+    { route: ['resolver', id], label: 'www.example.com?', kind: 'query', dur: 0.9, every: 10, delay: 1.3 + i * 2.1 },
+    { route: [id, 'resolver'], label: ['ask .com', 'ask example.com', '93.184.216.34'][i], kind: i < 2 ? 'info' : 'ok', dur: 0.9, every: 10, delay: 2.3 + i * 2.1 }
+  ];
+  return {
+    type: 'topology',
+    ariaLabel: 'A recursive resolver asks the root, TLD and authoritative servers one after another and returns the IP to the laptop',
+    nodes: DNS_CHAIN.map((n) => ({ ...n, at: at[n.id], active: true })),
+    links: ['laptop', 'root', 'tld', 'auth'].map((to) => ({ from: 'resolver', to })),
+    flows: [
+      { route: ['laptop', 'resolver'], label: 'www.example.com?', kind: 'query', dur: 1.0, every: 10, delay: 0.2 },
+      ...['root', 'tld', 'auth'].flatMap(ask),
+      { route: ['resolver', 'laptop'], label: '93.184.216.34', kind: 'ok', dur: 1.1, every: 10, delay: 7.7 }
+    ],
+    notes: [{ at: 'resolver', text: 'asks on your behalf', tone: 'accent' }]
+  };
+})();
+
 const dns = {
   id: 'dns',
   title: 'DNS: The Internet’s Phonebook',
@@ -101,15 +122,7 @@ const dns = {
         'The resolver returns the answer to your laptop and caches it. Your browser then opens a TCP connection to `93.184.216.34:443`. The entire lookup usually finishes in tens of milliseconds.'
       ],
       blocks: [{ type: 'callout', tone: 'tip', text: '**Two perspectives:** the client makes *one* recursive question; the resolver may make *several* iterative questions on its behalf.' }],
-      scene: dnsChain({
-        aria: 'A recursive resolver walks through root, TLD and authoritative servers and returns the IP to the laptop',
-        active: ['laptop', 'resolver', 'root', 'tld', 'auth'],
-        flows: [
-          { route: ['laptop', 'resolver', 'root', 'tld', 'auth'], label: 'www.example.com?', kind: 'query', dur: 3.2, every: 7.0, delay: 0.2 },
-          { route: ['auth', 'resolver', 'laptop'], label: '93.184.216.34', kind: 'ok', dur: 2.7, every: 7.0, delay: 3.5 }
-        ],
-        notes: [{ at: 'resolver', text: 'asks on your behalf', tone: 'accent' }]
-      })
+      scene: dnsIterative
     },
     {
       short: 'Caching & TTL', kind: 'depth', title: 'Caching makes DNS fast',
@@ -330,16 +343,16 @@ const httpTls = {
     {
       short: 'TLS handshake', kind: 'how', title: 'The TLS handshake',
       body: [
-        'Before any encrypted HTTP can flow, the browser and server agree on how to protect it. The client sends **ClientHello** with the TLS versions and cipher suites it supports. The server replies with **ServerHello**, its **certificate**, and its choice of cipher.',
-        'The browser verifies the certificate, then both sides derive identical session keys using a key-exchange algorithm. Each sends a **Finished** message to prove the keys work. From then on, HTTP messages travel as encrypted records.'
+        'Before any encrypted HTTP can flow, the browser and server agree on how to protect it. The client sends **ClientHello** with the cipher suites it supports and its half of a key exchange. The server answers with **ServerHello**: its choice of cipher and the other half. From these two messages both sides compute the same secret.',
+        'Everything after that is already encrypted, including the server’s **certificate**. The browser verifies it, and each side sends a **Finished** message to prove that nothing was tampered with. This is TLS 1.3, which needs only one round trip; TLS 1.2 needed two and showed the certificate in the clear.'
       ],
       blocks: [
         { type: 'seq', items: [
-          'ClientHello — supported versions, ciphers, random value',
-          'ServerHello + certificate — chosen cipher, server identity',
-          'Verify the certificate against a trusted authority',
-          'Key exchange — both sides compute the same secret',
-          'Finished from both sides — encrypted HTTP can begin'
+          'ClientHello — supported ciphers and the client’s key share',
+          'ServerHello — chosen cipher and the server’s key share',
+          'Both sides compute the same secret; encryption starts',
+          'Certificate and Finished from the server — the browser verifies them',
+          'Finished from the browser — encrypted HTTP can begin'
         ] }
       ],
       scene: seq(
@@ -347,12 +360,12 @@ const httpTls = {
         { name: 'Web server', sub: 'TLS server', icon: 'server' },
         {
           kicker: 'TLS 1.3 HANDSHAKE',
-          ariaLabel: 'The TLS handshake: ClientHello, ServerHello with certificate, verification, keys and Finished',
+          ariaLabel: 'The TLS 1.3 handshake: ClientHello and ServerHello with key shares, then the encrypted certificate and Finished',
           events: [
-            { dir: 'r', label: 'ClientHello', detail: 'versions + cipher suites + random', kind: 'tls' },
-            { dir: 'l', label: 'ServerHello + Certificate', detail: 'chosen cipher and server identity', kind: 'tls' },
-            { dir: 'r', label: 'verify certificate ✓', detail: 'chain leads to a trusted root', kind: 'ok' },
-            { dir: 'l', label: 'key exchange · Finished', detail: 'both sides derive the same session keys', kind: 'tls' },
+            { dir: 'r', label: 'ClientHello + key share', detail: 'supported ciphers · half of the key exchange', kind: 'tls' },
+            { dir: 'l', label: 'ServerHello + key share', detail: 'chosen cipher · both sides now have the same keys', kind: 'tls' },
+            { dir: 'l', label: 'Certificate · Finished', detail: 'already encrypted', kind: 'tls' },
+            { dir: 'r', label: 'Finished', detail: 'certificate verified ✓ — chain leads to a trusted root', kind: 'ok' },
             { dir: 'r', label: 'encrypted GET /', detail: 'HTTP now travels inside TLS records', kind: 'tls' }
           ],
           foot: 'A few messages of setup, then a fast encrypted channel.'
@@ -404,7 +417,7 @@ const httpTls = {
         'HTTP is a stateless request/response protocol',
         'Methods say what to do; status codes say how it went',
         'HTTPS is HTTP carried inside a TLS-encrypted channel',
-        'TLS negotiates ciphers, verifies a certificate and derives keys',
+        'TLS agrees on a cipher and keys, then verifies the certificate',
         'The certificate chain ties the site’s name to a trusted CA'
       ] }],
       scene: httpScene({
@@ -495,7 +508,7 @@ const webRequest = {
     {
       short: 'Step 1 · DNS + ARP', kind: 'how', title: '1 · Find the address and the next hop',
       body: [
-        'The browser first checks its caches. On a miss, the operating system sends a DNS query to the recursive resolver and gets back `93.184.216.34`. Now the packet needs to leave the laptop — but the next hop is the router’s **IP**, and Ethernet needs a **MAC**.',
+        'Your laptop got its address, gateway and DNS server from DHCP when it joined the network. The browser first checks its caches. On a miss, the operating system sends a DNS query to the recursive resolver and gets back `93.184.216.34`. Now the packet needs to leave the laptop — but the next hop is the router’s **IP**, and Ethernet needs a **MAC**.',
         'The laptop checks its ARP cache. If the gateway’s MAC is missing, it broadcasts an ARP request; the router answers with `9C:3D:5E:21:0B:44`. Now the frame can be built.'
       ],
       blocks: [
@@ -547,14 +560,14 @@ const webRequest = {
     {
       short: 'Step 3 · TLS handshake', kind: 'how', title: '3 · Agree on a secret',
       body: [
-        'The browser sends ClientHello; the server replies with ServerHello, its certificate and its chosen cipher. The browser checks the certificate chain against its trusted roots, then both sides derive identical session keys.',
+        'The browser sends ClientHello with its half of a key exchange; the server replies with ServerHello and the other half. Both sides now derive identical session keys. The server’s certificate follows, already encrypted, and the browser checks its chain against the trusted roots.',
         'A pair of Finished messages confirms the keys match. All following HTTP messages are encrypted. If the certificate were invalid, you would see a warning instead of a page.'
       ],
       blocks: [{ type: 'checklist', tone: 'green', items: [
-        'ClientHello — supported TLS versions and cipher suites',
-        'ServerHello + certificate — chosen cipher and identity',
-        'Verify chain → trusted root CA',
-        'Key exchange → shared session keys',
+        'ClientHello — supported ciphers and the client’s key share',
+        'ServerHello — chosen cipher and the server’s key share',
+        'Same session keys on both sides → encryption starts',
+        'Certificate → verify the chain up to a trusted root CA',
         'Finished from both sides → encrypted channel ready'
       ] }],
       scene: seq(
@@ -564,10 +577,10 @@ const webRequest = {
           kicker: 'STEP 3 · TLS 1.3',
           ariaLabel: 'The TLS handshake establishes an encrypted channel',
           events: [
-            { dir: 'r', label: 'ClientHello', detail: 'versions · ciphers · random', kind: 'tls' },
-            { dir: 'l', label: 'ServerHello + cert', detail: 'chosen cipher · identity', kind: 'tls' },
-            { dir: 'r', label: 'verify certificate ✓', detail: 'chain reaches a trusted root', kind: 'ok' },
-            { dir: 'l', label: 'keys · Finished', detail: 'both sides derive the session keys', kind: 'tls' }
+            { dir: 'r', label: 'ClientHello + key share', detail: 'ciphers · half of the key exchange', kind: 'tls' },
+            { dir: 'l', label: 'ServerHello + key share', detail: 'both sides derive the session keys', kind: 'tls' },
+            { dir: 'l', label: 'certificate · Finished', detail: 'already encrypted', kind: 'tls' },
+            { dir: 'r', label: 'Finished', detail: 'certificate verified ✓ — chain reaches a trusted root', kind: 'ok' }
           ],
           foot: 'From here on, the HTTP conversation is a locked box.'
         }
@@ -606,7 +619,7 @@ const webRequest = {
       short: 'Step 5 · Many requests', kind: 'example', title: '5 · A page is dozens of requests',
       body: [
         'The HTML response is only the beginning. The browser parses it and discovers CSS, JavaScript, images and fonts — each another URL, either on the same connection or a few parallel connections.',
-        'Caching decides what must be fetched again. HTTP/2 and HTTP/3 multiplex many of these requests over one connection, avoiding the head-of-line blocking that made HTTP/1.1 open several connections.'
+        'Caching decides what must be fetched again. HTTP/2 and HTTP/3 multiplex many of these requests over one connection, so browsers no longer need to open several of them as with HTTP/1.1.'
       ],
       blocks: [
         { type: 'callout', tone: 'tip', text: '**Try it:** open your browser’s Network tab. A single page load can easily trigger 30–100 requests — most of them small resources.' },

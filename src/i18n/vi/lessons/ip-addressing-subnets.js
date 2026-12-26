@@ -104,8 +104,8 @@ export default {
   'Borrowing one bit doubles subnets and halves hosts per subnet': 'Mượn một bit thì số subnet gấp đôi, số host mỗi subnet giảm một nửa',
   'Two hosts can talk directly only if they agree on the network part of the address. If they don’t, they must send traffic through a router — and that router needs one interface in each subnet.':
     'Hai host chỉ nói chuyện trực tiếp được khi phần mạng trong địa chỉ của chúng trùng nhau. Nếu không, chúng phải gửi lưu lượng qua một router — và router đó cần một interface trong mỗi subnet.',
-  'You now have the addressing toolkit: an IP identifies an interface, a mask splits network from host, and a router joins the resulting subnets. Next we climb to Layer 4 to see how two programs carry on a reliable conversation.':
-    'Giờ bạn đã có bộ đồ nghề về địa chỉ: IP nhận diện một interface, mask tách phần mạng khỏi phần host, và router nối các subnet tạo ra. Tiếp theo, ta leo lên tầng 4 để xem hai chương trình duy trì một cuộc trò chuyện tin cậy ra sao.',
+  'You now have the addressing toolkit: an IP identifies an interface, a mask splits network from host, and a router joins the resulting subnets. Next question: who actually gives your laptop its address?':
+    'Giờ bạn đã có bộ công cụ về địa chỉ: IP xác định một interface, mask tách phần mạng khỏi phần host, và router nối các subnet tạo ra. Câu hỏi tiếp theo: ai thực sự cấp địa chỉ cho laptop của bạn?',
   'Routers connect subnets; each interface belongs to exactly one of them': 'Router nối các subnet; mỗi interface thuộc về đúng một subnet',
   'A router connecting two subnets, one for each department': 'Router nối hai subnet, mỗi phòng ban một subnet',
   'Dept A': 'Phòng A',

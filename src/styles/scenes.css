@@ -287,6 +287,44 @@
   .subnet-controls__mask { display: none; }
 }
 
+/* ---------- Interactive graphs (congestion window, throughput) ---------- */
+.graph-lab .subnet-controls { margin-top: 10px; }
+.graph-card { margin-top: 12px; padding: 12px 14px; border-radius: 15px; background: var(--surface-2); border: 1px solid var(--card-line); }
+.graph-card svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.graph-grid { stroke: var(--line-soft); stroke-width: 1; }
+.graph-text { fill: var(--ink-muted); font-size: 12px; }
+.graph-text--strong { fill: var(--ink-strong); font-weight: 620; paint-order: stroke; stroke: var(--surface-2); stroke-width: 4px; }
+.graph-limit { stroke: var(--ink-muted); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.graph-line { fill: none; stroke: var(--blue); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.graph-loss { stroke: var(--red); stroke-width: 2.6; stroke-linecap: round; }
+.graph-cross { stroke: var(--ink-faint); stroke-width: 1; }
+.graph-dot { fill: var(--blue); stroke: var(--surface-2); stroke-width: 2; }
+.graph-status { margin-top: 9px; font-size: 12.4px; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.graph-status[data-phase="loss"] { color: var(--red); }
+.graph-label { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+.graph-label b, .graph-control b { font-family: var(--mono); font-size: 11.6px; color: var(--ink-strong); }
+.graph-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin-top: 10px; padding: 10px 14px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--card-line); }
+.graph-control span { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-muted); }
+.graph-control input { width: 100%; accent-color: var(--accent-strong); }
+.limit-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 96px; align-items: center; gap: 12px; height: 32px; font-size: 12.2px; color: var(--ink-muted); }
+.limit-row__track { position: relative; height: 2px; background: var(--line); }
+.limit-row__track i { position: absolute; top: -4px; width: 1px; height: 10px; background: var(--line); }
+.limit-row__track b { position: absolute; top: -6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--ink-faint); box-shadow: 0 0 0 2px var(--surface-2); transition: left .25s var(--ease-out); }
+.limit-row__track b[hidden] { display: none; }
+.limit-row__value { font-family: var(--mono); font-size: 11.4px; text-align: right; white-space: nowrap; }
+.limit-row.is-lowest { color: var(--ink-strong); font-weight: 680; }
+.limit-row.is-lowest b { background: var(--accent-strong); }
+.limit-row--axis { height: 16px; }
+.limit-row--axis .limit-row__track { background: none; }
+.limit-row--axis em { position: absolute; top: -7px; transform: translateX(-50%); font-style: normal; font-size: 10.6px; }
+@media (max-width: 560px) {
+  .graph-card { padding: 10px; }
+  .graph-text { font-size: 17px; }
+  .stage:has(.graph-lab) { height: 610px; } /* room for the controls below the graph */
+  .limit-row--axis em:nth-child(even) { display: none; }
+  .limit-row { grid-template-columns: 78px minmax(0, 1fr) 92px; gap: 8px; font-size: 11.4px; }
+}
+
 /* ---------- Message sequence diagrams ---------- */
 .seq-kicker { fill: var(--accent-icon); font-size: 10.6px; font-weight: 720; letter-spacing: .12em; }
 .seq-life { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 7; stroke-linecap: round; }

@@ -2,15 +2,24 @@ import { foundationsLessons } from './lessons/foundations.js';
 import { addressingLessons } from './lessons/addressing.js';
 import { transportLessons } from './lessons/transport.js';
 import { appLessons } from './lessons/apps.js';
+import { dhcp } from './lessons/dhcp.js';
+import { icmpMtu } from './lessons/icmp-mtu.js';
+import { ipv6 } from './lessons/ipv6.js';
+import { natPortForwarding } from './lessons/nat-port-forwarding.js';
+import { tcpCongestionControl } from './lessons/tcp-congestion-control.js';
+import { networkPerformance } from './lessons/network-performance.js';
 import { localize, forLang, tLabels } from '../i18n/index.js';
 import viChapters from '../i18n/vi/chapters.js';
 import viLessons from '../i18n/vi/lessons/index.js';
 
+const [ethernet, arp, ipAddressing, routing] = addressingLessons;
+const [tcpVsUdp, tcpReliability] = transportLessons;
+
 const chapterSource = [
   { id: 'foundations', title: 'Foundations', icon: 'compass', lessons: foundationsLessons },
-  { id: 'link', title: 'The Link Layer', icon: 'link', lessons: addressingLessons.slice(0, 2) },
-  { id: 'network', title: 'The Network Layer', icon: 'network', lessons: addressingLessons.slice(2) },
-  { id: 'transport', title: 'The Transport Layer', icon: 'send', lessons: transportLessons },
+  { id: 'link', title: 'The Link Layer', icon: 'link', lessons: [ethernet, arp] },
+  { id: 'network', title: 'The Network Layer', icon: 'network', lessons: [ipAddressing, dhcp, routing, icmpMtu, ipv6] },
+  { id: 'transport', title: 'The Transport Layer', icon: 'send', lessons: [tcpVsUdp, natPortForwarding, tcpReliability, tcpCongestionControl, networkPerformance] },
   { id: 'application', title: 'The Application Layer', icon: 'globe', lessons: appLessons.slice(0, 2) },
   { id: 'capstone', title: 'Capstone', icon: 'flag', lessons: appLessons.slice(2) }
 ];

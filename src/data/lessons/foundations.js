@@ -122,8 +122,8 @@ const whatIsANetwork = {
       blocks: [{ type: 'checklist', tone: 'green', items: [
         'Foundations — what a network is and how layered models work',
         'Link layer — Ethernet, switches, MAC addresses and ARP',
-        'Network layer — IP addressing, subnets and routing',
-        'Transport & applications — TCP, UDP, DNS, HTTP and TLS',
+        'Network layer — IP addresses, DHCP, routing, ICMP and IPv6',
+        'Transport & applications — TCP, UDP, NAT, performance, DNS, HTTP and TLS',
         'Capstone — the full life of a web request'
       ] }],
       scene: l1Scene({ aria: 'The whole path from laptop to server, ready for the rest of the course', active: ['client', 'switch', 'router', 'cloud', 'server'], flows: l1Journey(6.0) })
@@ -177,7 +177,7 @@ const osiModels = {
     {
       short: 'The TCP/IP model', kind: 'concept', title: 'The TCP/IP model',
       body: [
-        'OSI was designed first; the Internet grew up alongside a simpler rival called the **TCP/IP model**. It has just four layers, and it is what real software and hardware follow.',
+        'The **TCP/IP model** is older than OSI: it grew out of research in the 1970s, and TCP/IP was already running the early Internet when OSI was published in 1984. It has just four layers, and it is what real software and hardware follow.',
         'The top three OSI layers are folded into a single **Application** layer, and the two lowest layers become **Network Access**. The middle layers, Transport and Internet, are almost identical to their OSI counterparts.'
       ],
       blocks: [{ type: 'checklist', tone: 'blue', items: [

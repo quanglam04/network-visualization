@@ -49,8 +49,8 @@ export default {
 
   /* step 3 */
   'The TCP/IP model': 'Mô hình TCP/IP',
-  'OSI was designed first; the Internet grew up alongside a simpler rival called the **TCP/IP model**. It has just four layers, and it is what real software and hardware follow.':
-    'OSI được thiết kế trước; Internet thì lớn lên cùng một đối thủ đơn giản hơn, gọi là **mô hình TCP/IP**. Mô hình này chỉ có bốn tầng, và là thứ phần mềm, phần cứng thực tế làm theo.',
+  'The **TCP/IP model** is older than OSI: it grew out of research in the 1970s, and TCP/IP was already running the early Internet when OSI was published in 1984. It has just four layers, and it is what real software and hardware follow.':
+    '**Mô hình TCP/IP** ra đời trước OSI: nó xuất phát từ nghiên cứu những năm 1970, và TCP/IP đã vận hành Internet thời đầu khi OSI được công bố năm 1984. Nó chỉ có bốn tầng, và là thứ mà phần mềm lẫn phần cứng thực tế tuân theo.',
   'The top three OSI layers are folded into a single **Application** layer, and the two lowest layers become **Network Access**. The middle layers, Transport and Internet, are almost identical to their OSI counterparts.':
     'Ba tầng trên cùng của OSI được gộp thành một tầng **Application** duy nhất, còn hai tầng thấp nhất trở thành **Network Access**. Hai tầng ở giữa, Transport và Internet, gần như giống hệt các tầng tương ứng bên OSI.',
   'Application — HTTP, DNS, SMTP, TLS: everything user-facing': 'Application — HTTP, DNS, SMTP, TLS: mọi thứ người dùng tiếp xúc',

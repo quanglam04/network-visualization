@@ -11,6 +11,7 @@ import { t, lang, setLang, foldText } from './i18n/index.js';
 import { initTheme, toggleTheme, onTheme, getLastLesson } from './lib/store.js';
 import { parseRoute, navigate, lessonHash } from './lib/router.js';
 import { lessons, chapters, getLesson, totalSteps, kindLabels } from './data/index.js';
+import { questions } from './data/quiz.js';
 import { tutorialsView } from './views/tutorials.js';
 import { playgroundView } from './views/playground.js';
 import { exercisesView } from './views/exercises.js';
@@ -127,7 +128,7 @@ function routeChanged() {
 /* ---------- Search palette ---------- */
 const searchIndex = [
   { group: 'Pages', title: t('Packet Lab'), sub: t('Playground · build and send a packet'), meta: t('Interactive'), hash: '#/playground', icon: 'braces' },
-  { group: 'Pages', title: t('Exercises'), sub: t('Quiz yourself with instant feedback'), meta: t('12 questions'), hash: '#/exercises', icon: 'layers' },
+  { group: 'Pages', title: t('Exercises'), sub: t('Quiz yourself with instant feedback'), meta: t('{n} questions', { n: questions.length }), hash: '#/exercises', icon: 'layers' },
   { group: 'Pages', title: t('Reference'), sub: t('Ports, prefixes, glossary and commands'), meta: t('Cheat sheets'), hash: '#/reference', icon: 'compass' },
   ...lessons.map((lesson) => {
     const chapter = chapters.find((c) => c.lessons.some((l) => l.id === lesson.id));

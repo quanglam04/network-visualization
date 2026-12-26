@@ -151,8 +151,8 @@ export default {
   'Transport layer, wrapped up': 'Tổng kết tầng transport',
   'The transport layer gives programs an end-to-end channel. Ports pick the program; TCP adds reliability and order; UDP keeps things minimal and fast.':
     'Tầng transport cho các chương trình một kênh liên lạc đầu cuối. Port chọn chương trình; TCP thêm độ tin cậy và thứ tự; UDP giữ mọi thứ tối giản và nhanh.',
-  'Next we look inside TCP itself: the handshake that opens the connection, the sequence numbers that keep bytes in order, the retransmissions that recover from loss, and the teardown that closes it all.':
-    'Tiếp theo, ta nhìn vào bên trong TCP: handshake mở kết nối, số thứ tự giữ byte đúng hàng, việc gửi lại để khắc phục mất mát, và quá trình đóng kết nối.',
+  'Next we see ports do a second job: they let a whole home share one public address. After that we look inside TCP itself.':
+    'Tiếp theo ta sẽ thấy port làm việc thứ hai: chúng cho phép cả một ngôi nhà dùng chung một địa chỉ công khai. Sau đó ta nhìn vào bên trong TCP.',
   'IP addresses get data to a host; ports get it to the right program': 'Địa chỉ IP đưa dữ liệu tới host; port đưa nó tới đúng chương trình',
   'TCP offers a reliable, ordered byte stream after a handshake': 'TCP cung cấp dòng byte tin cậy, đúng thứ tự sau khi handshake',
   'UDP offers unordered, unreliable datagrams with very low overhead': 'UDP cung cấp datagram không thứ tự, không tin cậy với chi phí rất thấp',

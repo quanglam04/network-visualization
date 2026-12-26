@@ -103,8 +103,10 @@ export default {
     'Tiếp theo, bạn sẽ dựng các tầng từ dưới lên — tầng link, tầng network, tầng transport và ứng dụng — trước khi ghép tất cả lại trong một yêu cầu web duy nhất.',
   'Foundations — what a network is and how layered models work': 'Nền tảng — mạng là gì và mô hình phân tầng hoạt động ra sao',
   'Link layer — Ethernet, switches, MAC addresses and ARP': 'Tầng Link — Ethernet, switch, địa chỉ MAC và ARP',
-  'Network layer — IP addressing, subnets and routing': 'Tầng Network — địa chỉ IP, subnet và định tuyến',
-  'Transport & applications — TCP, UDP, DNS, HTTP and TLS': 'Transport & ứng dụng — TCP, UDP, DNS, HTTP và TLS',
+  'Network layer — IP addresses, DHCP, routing, ICMP and IPv6':
+    'Tầng Network — địa chỉ IP, DHCP, định tuyến, ICMP và IPv6',
+  'Transport & applications — TCP, UDP, NAT, performance, DNS, HTTP and TLS':
+    'Transport & ứng dụng — TCP, UDP, NAT, hiệu năng, DNS, HTTP và TLS',
   'Capstone — the full life of a web request': 'Bài tổng hợp — trọn vẹn hành trình của một yêu cầu web',
   'The whole path from laptop to server, ready for the rest of the course': 'Toàn bộ đường đi từ laptop tới máy chủ, sẵn sàng cho phần còn lại của khóa học'
 };

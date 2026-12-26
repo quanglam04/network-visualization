@@ -476,7 +476,7 @@ const ipSubnets = {
       short: 'Putting subnets together', kind: 'recap', title: 'Putting subnets together',
       body: [
         'Two hosts can talk directly only if they agree on the network part of the address. If they don’t, they must send traffic through a router — and that router needs one interface in each subnet.',
-        'You now have the addressing toolkit: an IP identifies an interface, a mask splits network from host, and a router joins the resulting subnets. Next we climb to Layer 4 to see how two programs carry on a reliable conversation.'
+        'You now have the addressing toolkit: an IP identifies an interface, a mask splits network from host, and a router joins the resulting subnets. Next question: who actually gives your laptop its address?'
       ],
       blocks: [{ type: 'checklist', tone: 'green', items: [
         'An IPv4 address is 32 bits; the prefix says how many belong to the network',
@@ -672,7 +672,7 @@ const routing = {
       short: 'Recap', kind: 'recap', title: 'Routing, wrapped up',
       body: [
         'Routers connect networks and forward packets one hop at a time. Each lookup uses longest prefix match against the routing table, TTL ticks down at every hop, and routing protocols keep the table fresh so traffic can flow around failures.',
-        'You now have everything needed to understand how end-to-end delivery works at the network layer. Next we climb to Layer 4 and meet the two transport protocols: TCP and UDP.'
+        'You now know how packets find their way across the Internet. But what happens when one cannot be delivered, or is simply too big? Next we listen to what the network reports back.'
       ],
       blocks: [{ type: 'checklist', tone: 'green', items: [
         'A router forwards between networks using a routing table',

@@ -170,7 +170,7 @@ const tcpVsUdp = {
       short: 'Recap', kind: 'recap', title: 'Transport layer, wrapped up',
       body: [
         'The transport layer gives programs an end-to-end channel. Ports pick the program; TCP adds reliability and order; UDP keeps things minimal and fast.',
-        'Next we look inside TCP itself: the handshake that opens the connection, the sequence numbers that keep bytes in order, the retransmissions that recover from loss, and the teardown that closes it all.'
+        'Next we see ports do a second job: they let a whole home share one public address. After that we look inside TCP itself.'
       ],
       blocks: [{ type: 'checklist', tone: 'green', items: [
         'IP addresses get data to a host; ports get it to the right program',
@@ -278,16 +278,16 @@ const tcpReliability = {
     {
       short: 'Retransmission', kind: 'problem', title: 'Recovering from a lost segment',
       body: [
-        'Packets get dropped on congested links. When a TCP segment never arrives, the receiver’s expected byte number never advances. After a **retransmission timeout** — or after receiving several duplicate ACKs — the sender sends the missing bytes again.',
+        'Packets get dropped on congested links. When a segment is missing, the segments after it still arrive, and the receiver answers each of them by repeating the ACK number of the gap. After several such **duplicate ACKs** — or after a **retransmission timeout** if nothing comes back — the sender sends the missing bytes again.',
         'The receiver uses sequence numbers to notice duplicates and discard them. From the application’s point of view the gap simply never existed.'
       ],
       blocks: [
         { type: 'callout', tone: 'warn', text: '**Loss is normal.** TCP assumes the network is lossy and plans for it. That is why it keeps a copy of unacknowledged data until it hears back.' },
         { type: 'checklist', tone: 'green', items: [
           'Segment seq=1 disappears somewhere in the network',
-          'Receiver keeps sending ACK 1 (“still waiting for byte 1”)',
-          'Sender times out and retransmits seq=1',
-          'Receiver finally sends ACK 101 — and the stream continues'
+          'Segment seq=101 arrives, so the receiver repeats ACK 1 (“still waiting for byte 1”)',
+          'Duplicate ACKs or a timeout make the sender retransmit seq=1',
+          'Receiver already holds bytes 101–200, so it jumps to ACK 201'
         ] }
       ],
       scene: clientServer2(
@@ -295,12 +295,13 @@ const tcpReliability = {
         { name: 'Server', sub: 'receiver', icon: 'server' },
         {
           kicker: 'LOSS & RECOVERY',
-          ariaLabel: 'A lost TCP segment is retransmitted after a timeout and then acknowledged',
+          ariaLabel: 'A lost TCP segment is noticed through a repeated ACK, retransmitted and then acknowledged',
           events: [
             { dir: 'r', label: 'data · seq=1', detail: 'lost in transit — never arrives', kind: 'data', lost: true },
-            { dir: 'l', label: 'ACK · ack=1', detail: '“I am still waiting for byte 1.”', kind: 'ack' },
-            { dir: 'r', label: 'retransmit · seq=1', detail: 'timeout expires — send it again', kind: 'data' },
-            { dir: 'l', label: 'ACK · ack=101', detail: 'received — stream continues', kind: 'ack' }
+            { dir: 'r', label: 'data · seq=101', detail: 'arrives, but bytes 1–100 are missing', kind: 'data' },
+            { dir: 'l', label: 'ACK · ack=1', detail: '“I am still waiting for byte 1.”', kind: 'warn' },
+            { dir: 'r', label: 'retransmit · seq=1', detail: 'duplicate ACKs or timeout — send it again', kind: 'data' },
+            { dir: 'l', label: 'ACK · ack=201', detail: 'gap filled — both segments confirmed', kind: 'ack' }
           ],
           foot: 'Keep a copy, watch for ACKs, resend when silence gets too long.'
         }

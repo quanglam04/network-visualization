@@ -75,27 +75,33 @@ export default {
   /* step 3 */
   'Retransmission': 'Gửi lại',
   'Recovering from a lost segment': 'Khắc phục một segment bị mất',
-  'Packets get dropped on congested links. When a TCP segment never arrives, the receiver’s expected byte number never advances. After a **retransmission timeout** — or after receiving several duplicate ACKs — the sender sends the missing bytes again.':
-    'Packet bị loại bỏ trên các liên kết tắc nghẽn. Khi một TCP segment không bao giờ tới, số byte mà bên nhận đang chờ không tăng lên. Sau một **retransmission timeout** (hết thời gian chờ gửi lại) — hoặc sau khi nhận vài ACK trùng lặp — bên gửi gửi lại những byte bị thiếu.',
+  'Packets get dropped on congested links. When a segment is missing, the segments after it still arrive, and the receiver answers each of them by repeating the ACK number of the gap. After several such **duplicate ACKs** — or after a **retransmission timeout** if nothing comes back — the sender sends the missing bytes again.':
+    'Packet bị bỏ trên những liên kết tắc nghẽn. Khi thiếu một segment, các segment sau nó vẫn tới nơi, và bên nhận đáp lại mỗi segment bằng cách lặp lại số ACK của chỗ trống. Sau vài **duplicate ACK** (ACK trùng lặp) như vậy — hoặc sau **retransmission timeout** (hết thời gian chờ gửi lại) nếu không có gì quay về — bên gửi sẽ gửi lại các byte còn thiếu.',
   'The receiver uses sequence numbers to notice duplicates and discard them. From the application’s point of view the gap simply never existed.':
     'Bên nhận dùng số thứ tự để phát hiện bản trùng và loại bỏ chúng. Từ góc nhìn của ứng dụng, khoảng trống đó coi như chưa từng có.',
   '**Loss is normal.** TCP assumes the network is lossy and plans for it. That is why it keeps a copy of unacknowledged data until it hears back.':
     '**Mất mát là chuyện bình thường.** TCP coi mạng là nơi hay mất dữ liệu và chuẩn bị sẵn cho điều đó. Vì vậy nó giữ bản sao của dữ liệu chưa được xác nhận cho tới khi nhận được phản hồi.',
   'Segment seq=1 disappears somewhere in the network': 'Segment seq=1 biến mất đâu đó trong mạng',
-  'Receiver keeps sending ACK 1 (“still waiting for byte 1”)': 'Bên nhận tiếp tục gửi ACK 1 (“vẫn đang chờ byte 1”)',
-  'Sender times out and retransmits seq=1': 'Bên gửi hết thời gian chờ và gửi lại seq=1',
-  'Receiver finally sends ACK 101 — and the stream continues': 'Cuối cùng bên nhận gửi ACK 101 — và dòng dữ liệu tiếp tục',
+  'Segment seq=101 arrives, so the receiver repeats ACK 1 (“still waiting for byte 1”)':
+    'Segment seq=101 tới nơi, nên bên nhận lặp lại ACK 1 (“vẫn đang chờ byte 1”)',
+  'Duplicate ACKs or a timeout make the sender retransmit seq=1':
+    'Các ACK trùng lặp hoặc timeout khiến bên gửi gửi lại seq=1',
+  'Receiver already holds bytes 101–200, so it jumps to ACK 201':
+    'Bên nhận đã giữ sẵn byte 101–200, nên nhảy thẳng tới ACK 201',
   'sender': 'bên gửi',
   'receiver': 'bên nhận',
   'LOSS & RECOVERY': 'MẤT & KHÔI PHỤC',
-  'A lost TCP segment is retransmitted after a timeout and then acknowledged': 'Một TCP segment bị mất được gửi lại sau khi hết thời gian chờ, rồi được xác nhận',
+  'A lost TCP segment is noticed through a repeated ACK, retransmitted and then acknowledged':
+    'Một segment TCP bị mất được phát hiện nhờ ACK lặp lại, được gửi lại rồi được xác nhận',
   'data · seq=1': 'data · seq=1',
   'lost in transit — never arrives': 'mất trên đường — không bao giờ tới',
   'ACK · ack=1': 'ACK · ack=1',
   '“I am still waiting for byte 1.”': '“Tôi vẫn đang chờ byte 1.”',
   'retransmit · seq=1': 'gửi lại · seq=1',
-  'timeout expires — send it again': 'hết thời gian chờ — gửi lại',
-  'received — stream continues': 'đã nhận — dòng tiếp tục',
+  'duplicate ACKs or timeout — send it again':
+    'ACK trùng lặp hoặc timeout — gửi lại',
+  'gap filled — both segments confirmed':
+    'đã lấp chỗ trống — xác nhận cả hai segment',
   'Keep a copy, watch for ACKs, resend when silence gets too long.': 'Giữ bản sao, chờ ACK, gửi lại khi im lặng quá lâu.',
 
   /* step 4 */
@@ -213,5 +219,8 @@ export default {
   'ACK · response': 'ACK · phản hồi',
   'SYN → ACK → data → FIN': 'SYN → ACK → dữ liệu → FIN',
   'loss · reorder · delay': 'mất · đảo · trễ',
-  'reliable byte stream ✓': 'dòng byte tin cậy ✓'
+  'reliable byte stream ✓': 'dòng byte tin cậy ✓',
+  'data · seq=101': 'dữ liệu · seq=101',
+  'arrives, but bytes 1–100 are missing': 'tới nơi, nhưng thiếu byte 1–100',
+  'ACK · ack=201': 'ACK · ack=201'
 };

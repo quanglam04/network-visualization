@@ -8,6 +8,12 @@ import ipAddressingSubnets from './ip-addressing-subnets.js';
 import routing from './routing.js';
 import tcpVsUdp from './tcp-vs-udp.js';
 import tcpHandshakeReliability from './tcp-handshake-reliability.js';
+import dhcp from './dhcp.js';
+import icmpMtu from './icmp-mtu.js';
+import ipv6 from './ipv6.js';
+import natPortForwarding from './nat-port-forwarding.js';
+import tcpCongestionControl from './tcp-congestion-control.js';
+import networkPerformance from './network-performance.js';
 import dns from './dns.js';
 import httpTls from './http-tls.js';
 import lifeOfAWebRequest from './life-of-a-web-request.js';
@@ -22,6 +28,12 @@ export default {
   'routing': routing,
   'tcp-vs-udp': tcpVsUdp,
   'tcp-handshake-reliability': tcpHandshakeReliability,
+  'dhcp': dhcp,
+  'icmp-mtu': icmpMtu,
+  'ipv6': ipv6,
+  'nat-port-forwarding': natPortForwarding,
+  'tcp-congestion-control': tcpCongestionControl,
+  'network-performance': networkPerformance,
   'dns': dns,
   'http-tls': httpTls,
   'life-of-a-web-request': lifeOfAWebRequest

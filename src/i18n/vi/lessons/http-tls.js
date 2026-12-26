@@ -99,27 +99,41 @@ export default {
 
   /* step 4 */
   'TLS handshake': 'TLS handshake',
-  'Before any encrypted HTTP can flow, the browser and server agree on how to protect it. The client sends **ClientHello** with the TLS versions and cipher suites it supports. The server replies with **ServerHello**, its **certificate**, and its choice of cipher.':
-    'Trước khi HTTP mã hóa được truyền đi, trình duyệt và máy chủ thống nhất cách bảo vệ nó. Client gửi **ClientHello** kèm các phiên bản TLS và bộ mã hóa (cipher suite) nó hỗ trợ. Máy chủ trả lời bằng **ServerHello**, **chứng chỉ** của nó, và bộ mã hóa nó chọn.',
-  'The browser verifies the certificate, then both sides derive identical session keys using a key-exchange algorithm. Each sends a **Finished** message to prove the keys work. From then on, HTTP messages travel as encrypted records.':
-    'Trình duyệt xác minh chứng chỉ, rồi hai bên tạo ra các khóa phiên giống hệt nhau bằng một thuật toán trao đổi khóa. Mỗi bên gửi một thông điệp **Finished** để chứng minh khóa dùng được. Từ đó, các thông điệp HTTP đi dưới dạng các bản ghi (record) đã mã hóa.',
-  'ClientHello — supported versions, ciphers, random value': 'ClientHello — phiên bản hỗ trợ, bộ mã hóa, giá trị ngẫu nhiên',
-  'ServerHello + certificate — chosen cipher, server identity': 'ServerHello + chứng chỉ — bộ mã hóa được chọn, danh tính máy chủ',
-  'Verify the certificate against a trusted authority': 'Đối chiếu chứng chỉ với một tổ chức đáng tin cậy',
-  'Key exchange — both sides compute the same secret': 'Trao đổi khóa — hai bên tính ra cùng một bí mật',
-  'Finished from both sides — encrypted HTTP can begin': 'Finished từ hai phía — HTTP mã hóa có thể bắt đầu',
+  'Before any encrypted HTTP can flow, the browser and server agree on how to protect it. The client sends **ClientHello** with the cipher suites it supports and its half of a key exchange. The server answers with **ServerHello**: its choice of cipher and the other half. From these two messages both sides compute the same secret.':
+    'Trước khi HTTP mã hóa có thể chạy, trình duyệt và máy chủ thống nhất cách bảo vệ nó. Client gửi **ClientHello** kèm các bộ mã hóa nó hỗ trợ và một nửa của phần trao đổi khóa. Máy chủ đáp bằng **ServerHello**: bộ mã hóa được chọn và nửa còn lại. Từ hai thông điệp này, hai bên tính ra cùng một bí mật.',
+  'Everything after that is already encrypted, including the server’s **certificate**. The browser verifies it, and each side sends a **Finished** message to prove that nothing was tampered with. This is TLS 1.3, which needs only one round trip; TLS 1.2 needed two and showed the certificate in the clear.':
+    'Mọi thứ sau đó đã được mã hóa, kể cả **chứng chỉ** của máy chủ. Trình duyệt xác minh nó, và mỗi bên gửi một thông điệp **Finished** để chứng minh không có gì bị can thiệp. Đây là TLS 1.3, chỉ cần một vòng khứ hồi; TLS 1.2 cần hai vòng và để lộ chứng chỉ ở dạng rõ.',
+  'ClientHello — supported ciphers and the client’s key share':
+    'ClientHello — các bộ mã hóa hỗ trợ và phần khóa của client',
+  'ServerHello — chosen cipher and the server’s key share':
+    'ServerHello — bộ mã hóa được chọn và phần khóa của máy chủ',
+  'Both sides compute the same secret; encryption starts':
+    'Hai bên tính ra cùng một bí mật; bắt đầu mã hóa',
+  'Certificate and Finished from the server — the browser verifies them':
+    'Chứng chỉ và Finished từ máy chủ — trình duyệt xác minh chúng',
+  'Finished from the browser — encrypted HTTP can begin':
+    'Finished từ trình duyệt — HTTP mã hóa có thể bắt đầu',
   'TLS client': 'TLS client',
   'TLS server': 'TLS server',
   'TLS 1.3 HANDSHAKE': 'TLS 1.3 HANDSHAKE',
-  'The TLS handshake: ClientHello, ServerHello with certificate, verification, keys and Finished': 'TLS handshake: ClientHello, ServerHello kèm chứng chỉ, xác minh, khóa và Finished',
-  'ClientHello': 'ClientHello',
-  'versions + cipher suites + random': 'phiên bản + bộ mã hóa + số ngẫu nhiên',
-  'ServerHello + Certificate': 'ServerHello + Certificate',
-  'chosen cipher and server identity': 'bộ mã hóa đã chọn và danh tính máy chủ',
-  'verify certificate ✓': 'xác minh chứng chỉ ✓',
-  'chain leads to a trusted root': 'chuỗi dẫn tới một root tin cậy',
-  'key exchange · Finished': 'trao đổi khóa · Finished',
-  'both sides derive the same session keys': 'hai bên tạo ra cùng khóa phiên',
+  'The TLS 1.3 handshake: ClientHello and ServerHello with key shares, then the encrypted certificate and Finished':
+    'Bắt tay TLS 1.3: ClientHello và ServerHello kèm phần khóa, rồi chứng chỉ được mã hóa và Finished',
+  'Finished':
+    'Finished',
+  'supported ciphers · half of the key exchange':
+    'các bộ mã hóa hỗ trợ · một nửa phần trao đổi khóa',
+  'ServerHello + key share':
+    'ServerHello + phần khóa',
+  'chosen cipher · both sides now have the same keys':
+    'bộ mã hóa được chọn · hai bên giờ có cùng khóa',
+  'Certificate · Finished':
+    'Chứng chỉ · Finished',
+  'certificate verified ✓ — chain leads to a trusted root':
+    'đã xác minh chứng chỉ ✓ — chuỗi dẫn tới root tin cậy',
+  'already encrypted':
+    'đã được mã hóa',
+  'ClientHello + key share':
+    'ClientHello + phần khóa',
   'encrypted GET /': 'GET / đã mã hóa',
   'HTTP now travels inside TLS records': 'HTTP giờ đi bên trong các record TLS',
   'A few messages of setup, then a fast encrypted channel.': 'Vài thông điệp thiết lập, rồi một kênh mã hóa nhanh.',
@@ -164,7 +178,8 @@ export default {
   'HTTP is a stateless request/response protocol': 'HTTP là giao thức request/response phi trạng thái',
   'Methods say what to do; status codes say how it went': 'Phương thức nói cần làm gì; mã trạng thái nói kết quả ra sao',
   'HTTPS is HTTP carried inside a TLS-encrypted channel': 'HTTPS là HTTP đi bên trong một kênh mã hóa bằng TLS',
-  'TLS negotiates ciphers, verifies a certificate and derives keys': 'TLS thương lượng bộ mã hóa, xác minh chứng chỉ và tạo khóa',
+  'TLS agrees on a cipher and keys, then verifies the certificate':
+    'TLS thống nhất bộ mã hóa và khóa, rồi xác minh chứng chỉ',
   'The certificate chain ties the site’s name to a trusted CA': 'Chuỗi chứng chỉ gắn tên của trang với một CA tin cậy',
   'A browser and server maintain a complete encrypted HTTPS conversation': 'Trình duyệt và máy chủ duy trì trọn một cuộc trò chuyện HTTPS đã mã hóa',
   '🔒 request': '🔒 request',

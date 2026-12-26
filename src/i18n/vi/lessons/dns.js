@@ -74,7 +74,8 @@ export default {
     'Resolver trả câu trả lời về laptop và lưu nó vào cache. Sau đó trình duyệt mở một kết nối TCP tới `93.184.216.34:443`. Cả lần tra cứu thường xong trong vài chục mili giây.',
   '**Two perspectives:** the client makes *one* recursive question; the resolver may make *several* iterative questions on its behalf.':
     '**Hai góc nhìn:** client chỉ hỏi *một* câu đệ quy; resolver có thể thay nó hỏi *nhiều* câu lặp (iterative).',
-  'A recursive resolver walks through root, TLD and authoritative servers and returns the IP to the laptop': 'Recursive resolver lần lượt hỏi root, TLD và máy chủ có thẩm quyền rồi trả IP về laptop',
+  'A recursive resolver asks the root, TLD and authoritative servers one after another and returns the IP to the laptop':
+    'Recursive resolver lần lượt hỏi root, TLD và authoritative server rồi trả IP về cho laptop',
   'www.example.com?': 'www.example.com?',
   'asks on your behalf': 'hỏi thay bạn',
 
@@ -173,5 +174,7 @@ export default {
   'lookup': 'tra cứu',
   'answer': 'trả lời',
   'www.example.com ✓': 'www.example.com ✓',
-  'root → TLD → authoritative': 'root → TLD → authoritative'
+  'root → TLD → authoritative': 'root → TLD → authoritative',
+  'ask .com': 'hỏi .com',
+  'ask example.com': 'hỏi example.com'
 };

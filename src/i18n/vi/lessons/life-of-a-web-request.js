@@ -48,8 +48,8 @@ export default {
   /* step 2 */
   'Step 1 · DNS + ARP': 'Bước 1 · DNS + ARP',
   '1 · Find the address and the next hop': '1 · Tìm địa chỉ và chặng kế tiếp',
-  'The browser first checks its caches. On a miss, the operating system sends a DNS query to the recursive resolver and gets back `93.184.216.34`. Now the packet needs to leave the laptop — but the next hop is the router’s **IP**, and Ethernet needs a **MAC**.':
-    'Trình duyệt kiểm tra các cache (bộ nhớ đệm) của nó trước. Nếu không có, hệ điều hành gửi một truy vấn DNS tới recursive resolver và nhận về `93.184.216.34`. Giờ packet cần rời laptop — nhưng chặng kế tiếp là **IP** của router, còn Ethernet cần một **MAC**.',
+  'Your laptop got its address, gateway and DNS server from DHCP when it joined the network. The browser first checks its caches. On a miss, the operating system sends a DNS query to the recursive resolver and gets back `93.184.216.34`. Now the packet needs to leave the laptop — but the next hop is the router’s **IP**, and Ethernet needs a **MAC**.':
+    'Laptop của bạn đã nhận địa chỉ, gateway và DNS server từ DHCP khi vào mạng. Trình duyệt trước hết kiểm tra cache. Nếu không có, hệ điều hành gửi truy vấn DNS tới recursive resolver và nhận về `93.184.216.34`. Giờ packet cần rời laptop — nhưng chặng kế tiếp mới chỉ là **IP** của router, còn Ethernet cần một **MAC**.',
   'The laptop checks its ARP cache. If the gateway’s MAC is missing, it broadcasts an ARP request; the router answers with `9C:3D:5E:21:0B:44`. Now the frame can be built.':
     'Laptop kiểm tra ARP cache. Nếu thiếu MAC của gateway, nó broadcast (quảng bá) một ARP request; router trả lời bằng `9C:3D:5E:21:0B:44`. Giờ frame (khung) đã dựng được.',
   'DNS cache miss → recursive query → IP address 93.184.216.34': 'DNS cache miss → truy vấn đệ quy → địa chỉ IP 93.184.216.34',
@@ -91,26 +91,37 @@ export default {
   /* step 4 */
   'Step 3 · TLS handshake': 'Bước 3 · TLS handshake',
   '3 · Agree on a secret': '3 · Thống nhất một bí mật',
-  'The browser sends ClientHello; the server replies with ServerHello, its certificate and its chosen cipher. The browser checks the certificate chain against its trusted roots, then both sides derive identical session keys.':
-    'Trình duyệt gửi ClientHello; máy chủ trả lời bằng ServerHello, chứng chỉ của nó và bộ mã hóa nó chọn. Trình duyệt đối chiếu chuỗi chứng chỉ với các root tin cậy, rồi hai bên tạo ra các khóa phiên giống hệt nhau.',
+  'The browser sends ClientHello with its half of a key exchange; the server replies with ServerHello and the other half. Both sides now derive identical session keys. The server’s certificate follows, already encrypted, and the browser checks its chain against the trusted roots.':
+    'Trình duyệt gửi ClientHello kèm một nửa phần trao đổi khóa; máy chủ đáp bằng ServerHello và nửa còn lại. Hai bên giờ suy ra khóa phiên giống hệt nhau. Chứng chỉ của máy chủ theo sau, đã được mã hóa, và trình duyệt kiểm tra chuỗi của nó với các root tin cậy.',
   'A pair of Finished messages confirms the keys match. All following HTTP messages are encrypted. If the certificate were invalid, you would see a warning instead of a page.':
     'Một cặp thông điệp Finished xác nhận khóa khớp nhau. Mọi thông điệp HTTP sau đó đều được mã hóa. Nếu chứng chỉ không hợp lệ, bạn sẽ thấy cảnh báo thay vì trang web.',
-  'ClientHello — supported TLS versions and cipher suites': 'ClientHello — các phiên bản TLS và bộ mã hóa được hỗ trợ',
-  'ServerHello + certificate — chosen cipher and identity': 'ServerHello + chứng chỉ — bộ mã hóa đã chọn và danh tính',
-  'Verify chain → trusted root CA': 'Xác minh chuỗi → root CA tin cậy',
-  'Key exchange → shared session keys': 'Trao đổi khóa → khóa phiên chung',
+  'ClientHello — supported ciphers and the client’s key share':
+    'ClientHello — các bộ mã hóa hỗ trợ và phần khóa của client',
+  'ServerHello — chosen cipher and the server’s key share':
+    'ServerHello — bộ mã hóa được chọn và phần khóa của máy chủ',
+  'Certificate → verify the chain up to a trusted root CA':
+    'Chứng chỉ → xác minh chuỗi tới root CA tin cậy',
+  'Same session keys on both sides → encryption starts':
+    'Hai bên có cùng khóa phiên → bắt đầu mã hóa',
   'Finished from both sides → encrypted channel ready': 'Finished từ hai phía → kênh mã hóa sẵn sàng',
   'TLS client': 'TLS client',
   'TLS server': 'TLS server',
   'STEP 3 · TLS 1.3': 'BƯỚC 3 · TLS 1.3',
   'The TLS handshake establishes an encrypted channel': 'TLS handshake thiết lập một kênh mã hóa',
-  'ClientHello': 'ClientHello',
-  'versions · ciphers · random': 'phiên bản · bộ mã hóa · ngẫu nhiên',
-  'ServerHello + cert': 'ServerHello + cert',
-  'chosen cipher · identity': 'bộ mã hóa đã chọn · danh tính',
-  'verify certificate ✓': 'xác minh chứng chỉ ✓',
-  'chain reaches a trusted root': 'chuỗi dẫn tới root tin cậy',
-  'keys · Finished': 'khóa · Finished',
+  'ClientHello + key share':
+    'ClientHello + phần khóa',
+  'ciphers · half of the key exchange':
+    'bộ mã hóa · một nửa phần trao đổi khóa',
+  'ServerHello + key share':
+    'ServerHello + phần khóa',
+  'certificate · Finished':
+    'chứng chỉ · Finished',
+  'already encrypted':
+    'đã được mã hóa',
+  'certificate verified ✓ — chain reaches a trusted root':
+    'đã xác minh chứng chỉ ✓ — chuỗi tới được root tin cậy',
+  'Finished':
+    'Finished',
   'both sides derive the session keys': 'hai bên tạo khóa phiên',
   'From here on, the HTTP conversation is a locked box.': 'Từ đây, cuộc trò chuyện HTTP là một chiếc hộp có khóa.',
 
@@ -149,8 +160,8 @@ export default {
   '5 · A page is dozens of requests': '5 · Một trang là hàng chục request',
   'The HTML response is only the beginning. The browser parses it and discovers CSS, JavaScript, images and fonts — each another URL, either on the same connection or a few parallel connections.':
     'Response HTML chỉ là khởi đầu. Trình duyệt phân tích nó và phát hiện CSS, JavaScript, ảnh và font — mỗi thứ là một URL khác, tải trên cùng kết nối hoặc trên vài kết nối song song.',
-  'Caching decides what must be fetched again. HTTP/2 and HTTP/3 multiplex many of these requests over one connection, avoiding the head-of-line blocking that made HTTP/1.1 open several connections.':
-    'Cache quyết định thứ gì phải tải lại. HTTP/2 và HTTP/3 ghép nhiều request như vậy trên một kết nối, tránh hiện tượng nghẽn đầu hàng (head-of-line blocking) từng khiến HTTP/1.1 phải mở nhiều kết nối.',
+  'Caching decides what must be fetched again. HTTP/2 and HTTP/3 multiplex many of these requests over one connection, so browsers no longer need to open several of them as with HTTP/1.1.':
+    'Cache quyết định thứ gì phải tải lại. HTTP/2 và HTTP/3 ghép nhiều request như vậy trên một kết nối, nên trình duyệt không còn phải mở nhiều kết nối như với HTTP/1.1.',
   '**Try it:** open your browser’s Network tab. A single page load can easily trigger 30–100 requests — most of them small resources.':
     '**Thử xem:** mở tab Network trong trình duyệt. Chỉ một lần tải trang có thể dễ dàng kéo theo 30–100 request — phần lớn là tài nguyên nhỏ.',
   'Resource': 'Tài nguyên',

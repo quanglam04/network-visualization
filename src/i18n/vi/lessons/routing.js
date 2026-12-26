@@ -147,8 +147,8 @@ export default {
   'Routing, wrapped up': 'Tổng kết định tuyến',
   'Routers connect networks and forward packets one hop at a time. Each lookup uses longest prefix match against the routing table, TTL ticks down at every hop, and routing protocols keep the table fresh so traffic can flow around failures.':
     'Router nối các mạng và chuyển tiếp packet từng chặng một. Mỗi lần tra bảng định tuyến đều dùng longest prefix match, TTL giảm dần ở mỗi chặng, và các giao thức định tuyến giữ cho bảng luôn mới để lưu lượng có thể đi vòng qua sự cố.',
-  'You now have everything needed to understand how end-to-end delivery works at the network layer. Next we climb to Layer 4 and meet the two transport protocols: TCP and UDP.':
-    'Giờ bạn đã có đủ mọi thứ để hiểu việc chuyển phát đầu cuối hoạt động ra sao ở tầng network. Tiếp theo, ta leo lên tầng 4 và làm quen với hai giao thức transport: TCP và UDP.',
+  'You now know how packets find their way across the Internet. But what happens when one cannot be delivered, or is simply too big? Next we listen to what the network reports back.':
+    'Giờ bạn đã biết packet tìm đường qua Internet thế nào. Nhưng nếu một packet không giao được, hoặc đơn giản là quá lớn, thì sao? Tiếp theo ta lắng nghe những gì mạng báo lại.',
   'A router forwards between networks using a routing table': 'Router chuyển tiếp giữa các mạng bằng bảng định tuyến',
   'Longest prefix match wins; 0.0.0.0/0 is the default route': 'Longest prefix match thắng; 0.0.0.0/0 là tuyến mặc định',
   'TTL decreases at each router; MAC addresses change each hop, IPs do not': 'TTL giảm ở mỗi router; địa chỉ MAC đổi ở mỗi chặng, IP thì không',
