@@ -370,6 +370,40 @@ const balancing = {
   'Most visitors are served nearby. Someone next to the server gains nothing; the farthest gain the most.': 'Đa số khách được phục vụ ở gần. Người ở ngay cạnh máy chủ không được lợi gì; người ở xa nhất được lợi nhiều nhất.'
 };
 
+const dijkstra = {
+  'INTERACTIVE · DIJKSTRA’S ALGORITHM': 'TƯƠNG TÁC · THUẬT TOÁN DIJKSTRA',
+  'Router A works out its routes': 'Router A tính các tuyến của mình',
+  'Map of seven routers and the links between them': 'Bản đồ bảy router và các liên kết giữa chúng',
+  'To': 'Tới',
+  'Cost': 'Chi phí',
+  'Path': 'Đường đi',
+  'Back': 'Lùi lại',
+  'Run to the end': 'Chạy tới cuối',
+  'Router A only knows itself, at cost 0. Everything else is still unknown.': 'Router A chỉ biết chính nó, chi phí 0. Mọi thứ khác vẫn chưa biết.',
+  'To {to}, A sends packets to {next}: {path}, cost {cost}.': 'Để tới {to}, A gửi packet cho {next}: {path}, chi phí {cost}.',
+  'Router A itself. Choose another router on the map.': 'Đây là chính router A. Hãy chọn router khác trên bản đồ.',
+  'No route to {to}: every way there is cut.': 'Không có tuyến tới {to}: mọi đường tới đó đều bị cắt.',
+  'Finished, but {names} cannot be reached.': 'Đã xong, nhưng không tới được {names}.',
+  'Finished: all costs are final.': 'Đã xong: mọi chi phí đều đã chốt.',
+  '{to} found at cost {cost}': 'tìm thấy {to} với chi phí {cost}',
+  '{to} improves from {from} to {cost}': '{to} giảm từ {from} xuống {cost}',
+  '{name} has the lowest open cost ({cost}), so it is final now.': '{name} có chi phí thấp nhất trong số còn mở ({cost}), nên giờ được chốt.',
+  'Looking through it: {changes}.': 'Nhìn qua nó: {changes}.',
+  'It offers no better way to anyone.': 'Nó không mở ra đường nào tốt hơn.',
+  'Link {a}–{b}, cut': 'Liên kết {a}–{b}, đã cắt',
+  'Link {a}–{b}, cost {cost}': 'Liên kết {a}–{b}, chi phí {cost}',
+  'Router {name}': 'Router {name}',
+  'Link {a}–{b}': 'Liên kết {a}–{b}',
+  'Lower the cost': 'Giảm chi phí',
+  'cost {cost}': 'chi phí {cost}',
+  'Raise the cost': 'Tăng chi phí',
+  'Restore': 'Nối lại',
+  'Cut': 'Cắt',
+  'Click a link to cut it or change its cost.': 'Bấm vào một liên kết để cắt hoặc đổi chi phí.',
+  'Finished ✓': 'Đã xong ✓',
+  'Next step': 'Bước tiếp'
+};
+
 const topology = {
   /* scenes/iso.js */
   'Animated network diagram': 'Sơ đồ mạng động'
@@ -487,4 +521,4 @@ const reference = {
   'Search reference': 'Tìm trong trang tra cứu'
 };
 
-export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...balancing, ...topology, ...playground, ...exercises, ...reference };
+export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...balancing, ...dijkstra, ...topology, ...playground, ...exercises, ...reference };

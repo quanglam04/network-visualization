@@ -374,6 +374,46 @@
   .cdn-row { grid-template-columns: 88px minmax(0, 1fr) 54px; gap: 8px; }
 }
 
+/* ---------- Dijkstra ---------- */
+.dj-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 12px; align-items: start; margin-top: 12px; }
+.dj-grid .graph-card { margin-top: 0; padding: 8px 10px 10px; }
+.dj-link, .dj-node { cursor: pointer; outline: none; }
+.dj-hit { stroke: transparent; stroke-width: 26; }
+.dj-line { stroke: var(--ink-faint); stroke-opacity: .45; stroke-width: 3; stroke-linecap: round; }
+.dj-link circle { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
+.dj-link text { fill: var(--ink-soft); font-size: 13.5px; font-weight: 640; text-anchor: middle; }
+.dj-link[data-state="tree"] .dj-line { stroke: var(--blue); stroke-opacity: 1; stroke-width: 4; }
+.dj-link[data-state="path"] .dj-line { stroke: var(--accent-strong); stroke-opacity: 1; stroke-width: 6; }
+.dj-link[data-state="cut"] .dj-line { stroke-dasharray: 3 9; }
+.dj-link[data-state="cut"] text { fill: var(--red); }
+.dj-link:hover circle, .dj-link:focus-visible circle, .dj-link.is-selected circle { stroke: var(--accent-strong); stroke-width: 3; }
+.dj-node circle { fill: var(--surface-sunken); stroke: var(--line); stroke-width: 2.5; }
+.dj-node text { fill: var(--ink-strong); font-size: 15px; font-weight: 720; text-anchor: middle; }
+.dj-node .dj-cost { font-size: 12px; font-weight: 560; }
+.dj-node[data-state="open"] circle { stroke: var(--blue); stroke-dasharray: 5 4; }
+.dj-node[data-state="done"] circle { fill: var(--blue-wash); stroke: var(--blue); }
+.dj-node[data-state="current"] circle, .dj-node[data-state="path"] circle { fill: var(--accent-wash); stroke: var(--accent-strong); stroke-width: 3.5; }
+.dj-node:focus-visible circle { stroke: var(--ink-strong); }
+.dj-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 32px; font-size: 12px; color: var(--ink-muted); }
+.dj-edit b { color: var(--ink-strong); }
+.dj-edit button, .dj-bar button { min-width: 32px; height: 32px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--card-line); background: var(--surface-sunken); color: var(--ink-soft); font-size: 12.2px; font-weight: 620; }
+.dj-edit button:disabled, .dj-bar button:disabled { opacity: .45; cursor: default; }
+.dj-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 11px; font-size: 12px; color: var(--ink-muted); }
+.dj-bar .dj-next { min-width: 112px; background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.dj-table { width: 100%; border-collapse: collapse; font-size: 12.2px; font-variant-numeric: tabular-nums; }
+.dj-table th { padding: 5px 7px; text-align: left; font-weight: 620; color: var(--ink-muted); border-bottom: 1px solid var(--line); }
+.dj-table td { padding: 7px; border-bottom: 1px solid var(--line-soft); color: var(--ink-muted); }
+.dj-table tbody tr { cursor: pointer; }
+.dj-table .is-final td { color: var(--ink-strong); }
+.dj-table .is-changed td { background: var(--yellow-wash); color: var(--ink-strong); }
+.dj-table .is-target td { background: var(--accent-wash-2); color: var(--accent-ink); font-weight: 640; }
+.dj-lab .subnet-note { min-height: 3.1em; }
+@media (max-width: 560px) {
+  .dj-grid { grid-template-columns: 1fr; }
+  .dj-table td { padding: 5px 7px; }
+  .stage:has(.dj-lab) { height: 800px; }
+}
+
 /* ---------- Interactive firewall ---------- */
 .fw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
 .fw-grid h4 { margin-bottom: 7px; font-size: 11.6px; font-weight: 650; color: var(--ink-muted); }

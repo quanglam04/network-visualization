@@ -9,6 +9,7 @@ import routing from './routing.js';
 import tcpVsUdp from './tcp-vs-udp.js';
 import tcpHandshakeReliability from './tcp-handshake-reliability.js';
 import dhcp from './dhcp.js';
+import routingAlgorithms from './routing-algorithms.js';
 import icmpMtu from './icmp-mtu.js';
 import ipv6 from './ipv6.js';
 import natPortForwarding from './nat-port-forwarding.js';
@@ -33,6 +34,7 @@ export default {
   'tcp-vs-udp': tcpVsUdp,
   'tcp-handshake-reliability': tcpHandshakeReliability,
   'dhcp': dhcp,
+  'routing-algorithms': routingAlgorithms,
   'icmp-mtu': icmpMtu,
   'ipv6': ipv6,
   'nat-port-forwarding': natPortForwarding,

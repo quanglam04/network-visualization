@@ -192,5 +192,13 @@ export default {
   'Load balancer': 'Load balancer (bộ cân bằng tải)',
   'Shares incoming requests between several servers.': 'Chia các request đi tới cho nhiều máy chủ.',
   'Reverse proxy': 'Reverse proxy',
-  'A server that takes requests on behalf of the servers behind it.': 'Máy chủ nhận request thay cho các máy chủ phía sau nó.'
+  'A server that takes requests on behalf of the servers behind it.': 'Máy chủ nhận request thay cho các máy chủ phía sau nó.',
+  'Autonomous system': 'Autonomous system (hệ tự trị)',
+  'A network under one administration, identified by a number; BGP connects them.': 'Mạng do một đơn vị quản lý, được nhận diện bằng một con số; BGP nối chúng với nhau.',
+  'BGP': 'BGP',
+  'Border Gateway Protocol — networks tell each other which addresses they can reach.': 'Border Gateway Protocol — các mạng báo cho nhau những địa chỉ mà chúng tới được.',
+  'Dijkstra’s algorithm': 'Thuật toán Dijkstra',
+  'Finds the cheapest path from one point to all others in a map with costs.': 'Tìm đường rẻ nhất từ một điểm tới mọi điểm khác trên bản đồ có chi phí.',
+  'OSPF': 'OSPF',
+  'Open Shortest Path First — routers in one network share a map of all links.': 'Open Shortest Path First — các router trong một mạng chia sẻ bản đồ mọi liên kết.'
 };

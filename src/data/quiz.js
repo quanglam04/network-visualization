@@ -211,6 +211,27 @@ const questionSource = [
     options: ['Never store this answer', 'Delete all copies', 'Store it, but check with the server before using it', 'Store it forever'],
     answer: 2,
     why: 'The name is misleading. Only no-store forbids keeping a copy.'
+  },
+  {
+    topic: 'Routing algorithms',
+    q: 'In Dijkstra’s algorithm, which router is finished next?',
+    options: ['The one with the most links', 'The open one with the lowest known cost', 'The one with the fewest hops', 'The one found last'],
+    answer: 1,
+    why: 'All other open routers are at least as expensive, so no detour through them can make it cheaper.'
+  },
+  {
+    topic: 'Routing algorithms',
+    q: 'How does BGP avoid routing loops?',
+    options: ['It counts to 16', 'It uses TTL only', 'A network discards announcements that already contain its own number', 'It asks the DNS root'],
+    answer: 2,
+    why: 'Every network adds its number to the AS path. Seeing your own number means the announcement has come back to you.'
+  },
+  {
+    topic: 'BGP',
+    q: 'A network wrongly announces a /24 out of someone else’s /22. Why does traffic follow it?',
+    options: ['Its path is always shorter', 'The longest prefix wins', '/24 is an older format', 'BGP prefers small networks'],
+    answer: 1,
+    why: 'Routers choose the most specific match first. RPKI signatures help to reject such announcements.'
   }
 ];
 
