@@ -404,6 +404,34 @@ const dijkstra = {
   'Next step': 'Bước tiếp'
 };
 
+const airtime = {
+  'near': 'ở gần',
+  'next room': 'phòng bên',
+  'far away': 'ở xa',
+  'INTERACTIVE · ONE ROOM, ONE CHANNEL': 'TƯƠNG TÁC · MỘT CĂN PHÒNG, MỘT KÊNH',
+  'Everyone shares the same air': 'Mọi người dùng chung một không gian',
+  'How the access point shares the time': 'Cách access point chia thời gian',
+  'Equal turns': 'Chia đều số lượt',
+  'Equal time': 'Chia đều thời gian',
+  'Devices around an access point; the one sending is highlighted': 'Các thiết bị quanh access point; máy đang gửi được tô sáng',
+  'Add a device:': 'Thêm thiết bị:',
+  'A neighbour’s busy Wi-Fi on the same channel': 'Wi-Fi bận rộn của hàng xóm trên cùng kênh',
+  'All devices together': 'Tất cả cộng lại',
+  'Fastest device': 'Máy nhanh nhất',
+  'Slowest device': 'Máy chậm nhất',
+  'An empty room. Add a device.': 'Phòng trống. Hãy thêm một thiết bị.',
+  'The neighbour’s network must be waited for as well. On another channel this time would be free.': 'Phải chờ cả mạng của hàng xóm. Ở kênh khác, khoảng thời gian này sẽ được dùng tự do.',
+  'The far device needs much longer for the same data, and everyone waits for it. Try “Equal time”.': 'Máy ở xa cần lâu hơn nhiều cho cùng lượng dữ liệu, và mọi máy đều phải chờ nó. Hãy thử “Chia đều thời gian”.',
+  'Now the far device can only slow itself down. The near ones keep their share.': 'Giờ máy ở xa chỉ có thể làm chậm chính nó. Các máy ở gần giữ được phần của mình.',
+  'A weak signal means slow, robust coding: the same data takes more than 20 times as long.': 'Tín hiệu yếu buộc phải mã hóa chậm và chắc: cùng lượng dữ liệu mất hơn 20 lần thời gian.',
+  'No collisions, no errors, and still each device gets only part of the speed.': 'Không va chạm, không lỗi, vậy mà mỗi máy vẫn chỉ được một phần tốc độ.',
+  'Alone in the room: even so, waiting and acknowledgements cost part of the {mbps} Mbps.': 'Một mình trong phòng: dù vậy, việc chờ và xác nhận vẫn lấy đi một phần của {mbps} Mbps.',
+  '{n}% of the airtime': '{n}% thời gian phát sóng',
+  'Remove device {n}': 'Bỏ thiết bị {n}',
+  'neighbour': 'hàng xóm',
+  'Bars show the share of the airtime, numbers the real speed.': 'Thanh cho biết phần thời gian phát sóng, con số là tốc độ thật.'
+};
+
 const topology = {
   /* scenes/iso.js */
   'Animated network diagram': 'Sơ đồ mạng động'
@@ -521,4 +549,4 @@ const reference = {
   'Search reference': 'Tìm trong trang tra cứu'
 };
 
-export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...balancing, ...dijkstra, ...topology, ...playground, ...exercises, ...reference };
+export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...balancing, ...dijkstra, ...airtime, ...topology, ...playground, ...exercises, ...reference };

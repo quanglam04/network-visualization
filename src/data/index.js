@@ -2,6 +2,7 @@ import { foundationsLessons } from './lessons/foundations.js';
 import { addressingLessons } from './lessons/addressing.js';
 import { transportLessons } from './lessons/transport.js';
 import { appLessons } from './lessons/apps.js';
+import { wifi } from './lessons/wifi.js';
 import { dhcp } from './lessons/dhcp.js';
 import { routingAlgorithms } from './lessons/routing-algorithms.js';
 import { icmpMtu } from './lessons/icmp-mtu.js';
@@ -22,7 +23,7 @@ const [tcpVsUdp, tcpReliability] = transportLessons;
 
 const chapterSource = [
   { id: 'foundations', title: 'Foundations', icon: 'compass', lessons: foundationsLessons },
-  { id: 'link', title: 'The Link Layer', icon: 'link', lessons: [ethernet, arp] },
+  { id: 'link', title: 'The Link Layer', icon: 'link', lessons: [ethernet, arp, wifi] },
   { id: 'network', title: 'The Network Layer', icon: 'network', lessons: [ipAddressing, dhcp, routing, routingAlgorithms, icmpMtu, ipv6] },
   { id: 'transport', title: 'The Transport Layer', icon: 'send', lessons: [tcpVsUdp, natPortForwarding, tcpReliability, tcpCongestionControl, networkPerformance] },
   { id: 'application', title: 'The Application Layer', icon: 'globe', lessons: [...appLessons.slice(0, 2), httpVersions, cdnLoadBalancing] },

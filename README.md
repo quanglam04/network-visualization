@@ -4,10 +4,10 @@ An interactive, animated course that makes **computer networking** concepts visi
 
 ## What you get
 
-- **23 lessons / 7 chapters / 150 steps** covering the network from the link layer up to a complete web request.
-- **Twelve custom scene engines**: isometric topologies, OSI/TCP-IP stacks, encapsulation animations, message-sequence diagrams, and eight interactive ones: a subnet explorer, Dijkstra’s algorithm on an editable map, a TCP congestion-window graph, a throughput calculator, an HTTP version race, a load balancer, a CDN comparison and a firewall rule list.
+- **24 lessons / 7 chapters / 158 steps** covering the network from the link layer up to a complete web request.
+- **Thirteen custom scene engines**: isometric topologies, OSI/TCP-IP stacks, encapsulation animations, message-sequence diagrams, and nine interactive ones: a shared Wi-Fi room, a subnet explorer, Dijkstra’s algorithm on an editable map, a TCP congestion-window graph, a throughput calculator, an HTTP version race, a load balancer, a CDN comparison and a firewall rule list.
 - **Playground** — a Packet Lab where you choose destination, protocol and TTL, then watch each hop, NAT, TTL expiry and the packet inspector update.
-- **Exercises** — 33 multiple-choice questions with immediate explanations and a persisted best score.
+- **Exercises** — 36 multiple-choice questions with immediate explanations and a persisted best score.
 - **Reference** — searchable ports, CIDR table, OSI ↔ TCP/IP mapping, useful formulas, commands and a glossary.
 - **Search palette** (`Ctrl`/`Cmd` + `K`) across all lessons, every step and every page.
 - Responsive layout, reduced-motion support, keyboard navigation and light/dark themes.
@@ -34,7 +34,7 @@ npm run preview
 | Chapter | Lessons |
 | --- | --- |
 | Foundations | What Is a Network? · The OSI & TCP/IP Models · Packets, Frames & Encapsulation |
-| The Link Layer | Ethernet & Switching · ARP |
+| The Link Layer | Ethernet & Switching · ARP · Wi-Fi |
 | The Network Layer | IP Addressing & Subnets · DHCP · Routing · Routing Algorithms: OSPF & BGP · ICMP, Ping, Traceroute & MTU · IPv6 |
 | The Transport Layer | TCP vs UDP · NAT & Port Forwarding · TCP: Handshake, Reliability & Teardown · TCP Congestion Control · Performance |
 | Network Security | Network Attacks · Firewalls & VPNs |
@@ -66,10 +66,10 @@ net-visualized/
 │   ├── lib/                     icons, storage, text formatting, hash router
 │   ├── data/
 │   │   ├── index.js             chapters, lessons, helpers
-│   │   ├── lessons/*.js         the 23 lessons as declarative data
+│   │   ├── lessons/*.js         the 24 lessons as declarative data
 │   │   ├── quiz.js              exercise questions
 │   │   └── glossary.js          reference tables and glossary
-│   ├── scenes/                  topology, stack, encap, subnet, sequence, cwnd, throughput, httprace, balancer, cdnmap, dijkstra, firewall engines
+│   ├── scenes/                  topology, stack, encap, subnet, sequence, cwnd, throughput, httprace, balancer, cdnmap, dijkstra, airtime, firewall engines
 │   └── views/                   tutorials, playground, exercises, reference
 └── docs/REVERSE_ENGINEERING.md   findings from studying the reference site
 ```

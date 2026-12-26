@@ -8,6 +8,7 @@ import ipAddressingSubnets from './ip-addressing-subnets.js';
 import routing from './routing.js';
 import tcpVsUdp from './tcp-vs-udp.js';
 import tcpHandshakeReliability from './tcp-handshake-reliability.js';
+import wifi from './wifi.js';
 import dhcp from './dhcp.js';
 import routingAlgorithms from './routing-algorithms.js';
 import icmpMtu from './icmp-mtu.js';
@@ -33,6 +34,7 @@ export default {
   'routing': routing,
   'tcp-vs-udp': tcpVsUdp,
   'tcp-handshake-reliability': tcpHandshakeReliability,
+  'wifi': wifi,
   'dhcp': dhcp,
   'routing-algorithms': routingAlgorithms,
   'icmp-mtu': icmpMtu,

@@ -200,5 +200,13 @@ export default {
   'Dijkstra’s algorithm': 'Thuật toán Dijkstra',
   'Finds the cheapest path from one point to all others in a map with costs.': 'Tìm đường rẻ nhất từ một điểm tới mọi điểm khác trên bản đồ có chi phí.',
   'OSPF': 'OSPF',
-  'Open Shortest Path First — routers in one network share a map of all links.': 'Open Shortest Path First — các router trong một mạng chia sẻ bản đồ mọi liên kết.'
+  'Open Shortest Path First — routers in one network share a map of all links.': 'Open Shortest Path First — các router trong một mạng chia sẻ bản đồ mọi liên kết.',
+  'Access point': 'Access point (điểm truy cập)',
+  'Connects Wi-Fi devices to the wired network and forwards their frames.': 'Nối các thiết bị Wi-Fi với mạng có dây và chuyển tiếp frame của chúng.',
+  'CSMA/CA': 'CSMA/CA',
+  'Listen, wait a random time, then send — how Wi-Fi avoids collisions.': 'Nghe, chờ một khoảng ngẫu nhiên, rồi gửi — cách Wi-Fi tránh va chạm.',
+  'SSID': 'SSID',
+  'The name of a Wi-Fi network.': 'Tên của một mạng Wi-Fi.',
+  'WPA3': 'WPA3',
+  'The current encryption for Wi-Fi; recorded traffic cannot be used to guess the password.': 'Chuẩn mã hóa Wi-Fi hiện hành; không thể dùng lưu lượng đã ghi lại để đoán mật khẩu.'
 };

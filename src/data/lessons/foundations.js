@@ -121,7 +121,7 @@ const whatIsANetwork = {
       ],
       blocks: [{ type: 'checklist', tone: 'green', items: [
         'Foundations — what a network is and how layered models work',
-        'Link layer — Ethernet, switches, MAC addresses and ARP',
+        'Link layer — Ethernet, switches, MAC addresses, ARP and Wi-Fi',
         'Network layer — IP addresses, DHCP, routing, ICMP and IPv6',
         'Transport & applications — TCP, UDP, NAT, performance, DNS, HTTP and TLS',
         'Security — common attacks, firewalls and VPNs',

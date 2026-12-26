@@ -232,6 +232,27 @@ const questionSource = [
     options: ['Its path is always shorter', 'The longest prefix wins', '/24 is an older format', 'BGP prefers small networks'],
     answer: 1,
     why: 'Routers choose the most specific match first. RPKI signatures help to reject such announcements.'
+  },
+  {
+    topic: 'Wi-Fi',
+    q: 'Why does Wi-Fi avoid collisions instead of detecting them?',
+    options: ['Collisions never happen by radio', 'A sending device cannot hear others at the same time', 'The access point forbids it', 'Radio waves cannot collide'],
+    answer: 1,
+    why: 'Its own signal drowns out everything else. So it listens first, waits a random time and relies on acknowledgements.'
+  },
+  {
+    topic: 'Wi-Fi',
+    q: 'A single distant laptop joins, and suddenly everyone is slow. Why?',
+    options: ['It uses up all addresses', 'It needs far more airtime for the same data', 'It changes the password', 'It blocks the cable'],
+    answer: 1,
+    why: 'A weak signal forces slow transmission. With equal turns, all others have to wait for it.'
+  },
+  {
+    topic: 'Wi-Fi',
+    q: 'Three access points stand close together on 2.4 GHz. Which channels fit best?',
+    options: ['1, 2 and 3', 'All on 6', '1, 6 and 11', '3, 7 and 9'],
+    answer: 2,
+    why: 'These three do not overlap, so the access points do not have to wait for each other.'
   }
 ];
 

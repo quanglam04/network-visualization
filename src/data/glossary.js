@@ -77,6 +77,7 @@ const referenceSource = [
   {
     id: 'glossary', title: 'Glossary', icon: 'book-open', type: 'terms',
     items: [
+      { term: 'Access point', text: 'Connects Wi-Fi devices to the wired network and forwards their frames.' },
       { term: 'Anycast', text: 'One address announced from many places; routing leads each packet to the nearest.' },
       { term: 'ARP spoofing', text: 'False ARP replies that redirect local traffic through an attacker.' },
       { term: 'Autonomous system', text: 'A network under one administration, identified by a number; BGP connects them.' },
@@ -87,6 +88,7 @@ const referenceSource = [
       { term: 'CIDR', text: 'Classless Inter-Domain Routing — writes an address and prefix length, e.g. 192.168.1.0/24.' },
       { term: 'Collision domain', text: 'A set of devices whose simultaneous transmissions can interfere. A switch port is its own.' },
       { term: 'Congestion window', text: 'How much unacknowledged data a TCP sender dares to have on the way; shrinks when packets are lost.' },
+      { term: 'CSMA/CA', text: 'Listen, wait a random time, then send — how Wi-Fi avoids collisions.' },
       { term: 'DDoS', text: 'Distributed denial of service — many machines overload one target at the same time.' },
       { term: 'Default gateway', text: 'The router a host sends packets to when the destination is off its local network.' },
       { term: 'DHCP', text: 'Dynamic Host Configuration Protocol — hands out address, mask, gateway and DNS server.' },
@@ -119,11 +121,13 @@ const referenceSource = [
       { term: 'Reverse proxy', text: 'A server that takes requests on behalf of the servers behind it.' },
       { term: 'RTT', text: 'Round-trip time — how long a packet takes to reach a host and come back.' },
       { term: 'Segment', text: 'A Layer 4 unit produced by TCP; UDP produces datagrams.' },
+      { term: 'SSID', text: 'The name of a Wi-Fi network.' },
       { term: 'Subnet mask', text: 'A 32-bit number marking which address bits are network and which are host.' },
       { term: 'Throughput', text: 'The data rate you really get; at most the bandwidth.' },
       { term: 'TTL', text: 'Time To Live — a hop counter that drops by one at each router.' },
       { term: 'VLAN', text: 'A virtual LAN: ports grouped into separate broadcast domains on one switch.' },
-      { term: 'VPN', text: 'Virtual Private Network — encrypted packets inside other packets, joining distant networks.' }
+      { term: 'VPN', text: 'Virtual Private Network — encrypted packets inside other packets, joining distant networks.' },
+      { term: 'WPA3', text: 'The current encryption for Wi-Fi; recorded traffic cannot be used to guess the password.' }
     ]
   }
 ];

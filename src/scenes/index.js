@@ -8,6 +8,7 @@ import { mountHttpRace } from './httprace.js';
 import { mountBalancer } from './balancer.js';
 import { mountCdnMap } from './cdnmap.js';
 import { mountDijkstra } from './dijkstra.js';
+import { mountAirtime } from './airtime.js';
 import { mountFirewall } from './firewall.js';
 import { mountThroughput } from './throughput.js';
 
@@ -27,6 +28,7 @@ export function mountScene(container, scene) {
     case 'balancer': return mountBalancer(container);
     case 'cdnmap': return mountCdnMap(container);
     case 'dijkstra': return mountDijkstra(container);
+    case 'airtime': return mountAirtime(container);
     case 'firewall': return mountFirewall(container);
     default: return mountTopology(container, spec);
   }

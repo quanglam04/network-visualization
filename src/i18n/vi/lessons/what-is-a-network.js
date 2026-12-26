@@ -102,7 +102,8 @@ export default {
   'Next you will build the stack from the bottom up — link layer, network layer, transport layer and applications — before putting it all together in a single web request.':
     'Tiếp theo, bạn sẽ dựng các tầng từ dưới lên — tầng link, tầng network, tầng transport và ứng dụng — trước khi ghép tất cả lại trong một yêu cầu web duy nhất.',
   'Foundations — what a network is and how layered models work': 'Nền tảng — mạng là gì và mô hình phân tầng hoạt động ra sao',
-  'Link layer — Ethernet, switches, MAC addresses and ARP': 'Tầng Link — Ethernet, switch, địa chỉ MAC và ARP',
+  'Link layer — Ethernet, switches, MAC addresses, ARP and Wi-Fi':
+    'Tầng Link — Ethernet, switch, địa chỉ MAC, ARP và Wi-Fi',
   'Network layer — IP addresses, DHCP, routing, ICMP and IPv6':
     'Tầng Network — địa chỉ IP, DHCP, định tuyến, ICMP và IPv6',
   'Transport & applications — TCP, UDP, NAT, performance, DNS, HTTP and TLS':
