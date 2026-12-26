@@ -178,5 +178,11 @@ export default {
   'Man-in-the-middle': 'Man-in-the-middle (kẻ đứng giữa)',
   'An attacker who secretly passes on, and can read or change, the traffic of two sides.': 'Kẻ tấn công lén chuyển tiếp, và có thể đọc hoặc sửa, lưu lượng của hai bên.',
   'VPN': 'VPN',
-  'Virtual Private Network — encrypted packets inside other packets, joining distant networks.': 'Virtual Private Network — packet mã hóa nằm trong packet khác, nối các mạng ở xa nhau.'
+  'Virtual Private Network — encrypted packets inside other packets, joining distant networks.': 'Virtual Private Network — packet mã hóa nằm trong packet khác, nối các mạng ở xa nhau.',
+  'Head-of-line blocking': 'Head-of-line blocking (kẹt đầu hàng)',
+  'One delayed item holds up everything queued behind it, as in HTTP/1.1 and in TCP.': 'Một mục bị trễ chặn mọi thứ xếp sau nó, như trong HTTP/1.1 và TCP.',
+  'Multiplexing': 'Multiplexing (ghép kênh)',
+  'Mixing the pieces of many messages on one connection.': 'Trộn các mảnh của nhiều thông điệp trên một kết nối.',
+  'QUIC': 'QUIC',
+  'An encrypted transport with independent streams on top of UDP; the basis of HTTP/3.': 'Giao thức vận chuyển có mã hóa với các stream độc lập trên UDP; nền tảng của HTTP/3.'
 };

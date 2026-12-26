@@ -4,6 +4,7 @@ import { mountEncap } from './encap.js';
 import { mountSubnet } from './subnet.js';
 import { mountSequence } from './sequence.js';
 import { mountCwnd } from './cwnd.js';
+import { mountHttpRace } from './httprace.js';
 import { mountFirewall } from './firewall.js';
 import { mountThroughput } from './throughput.js';
 
@@ -19,6 +20,7 @@ export function mountScene(container, scene) {
     case 'sequence': return mountSequence(container, spec);
     case 'cwnd': return mountCwnd(container, spec);
     case 'throughput': return mountThroughput(container, spec);
+    case 'httprace': return mountHttpRace(container, spec);
     case 'firewall': return mountFirewall(container);
     default: return mountTopology(container, spec);
   }

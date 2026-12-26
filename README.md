@@ -4,10 +4,10 @@ An interactive, animated course that makes **computer networking** concepts visi
 
 ## What you get
 
-- **20 lessons / 7 chapters / 126 steps** covering the network from the link layer up to a complete web request.
-- **Eight custom scene engines**: isometric topologies, OSI/TCP-IP stacks, encapsulation animations, message-sequence diagrams, and four interactive ones: a subnet explorer, a TCP congestion-window graph, a throughput calculator and a firewall rule list.
+- **21 lessons / 7 chapters / 134 steps** covering the network from the link layer up to a complete web request.
+- **Nine custom scene engines**: isometric topologies, OSI/TCP-IP stacks, encapsulation animations, message-sequence diagrams, and five interactive ones: a subnet explorer, a TCP congestion-window graph, a throughput calculator, an HTTP version race and a firewall rule list.
 - **Playground** — a Packet Lab where you choose destination, protocol and TTL, then watch each hop, NAT, TTL expiry and the packet inspector update.
-- **Exercises** — 24 multiple-choice questions with immediate explanations and a persisted best score.
+- **Exercises** — 27 multiple-choice questions with immediate explanations and a persisted best score.
 - **Reference** — searchable ports, CIDR table, OSI ↔ TCP/IP mapping, useful formulas, commands and a glossary.
 - **Search palette** (`Ctrl`/`Cmd` + `K`) across all lessons, every step and every page.
 - Responsive layout, reduced-motion support, keyboard navigation and light/dark themes.
@@ -38,7 +38,7 @@ npm run preview
 | The Network Layer | IP Addressing & Subnets · DHCP · Routing · ICMP, Ping, Traceroute & MTU · IPv6 |
 | The Transport Layer | TCP vs UDP · NAT & Port Forwarding · TCP: Handshake, Reliability & Teardown · TCP Congestion Control · Performance |
 | Network Security | Network Attacks · Firewalls & VPNs |
-| The Application Layer · Capstone | DNS · HTTP & TLS · Life of a Web Request |
+| The Application Layer · Capstone | DNS · HTTP & TLS · HTTP/1.1, HTTP/2 & HTTP/3 · Life of a Web Request |
 
 ## Keyboard
 
@@ -66,10 +66,10 @@ net-visualized/
 │   ├── lib/                     icons, storage, text formatting, hash router
 │   ├── data/
 │   │   ├── index.js             chapters, lessons, helpers
-│   │   ├── lessons/*.js         the 20 lessons as declarative data
+│   │   ├── lessons/*.js         the 21 lessons as declarative data
 │   │   ├── quiz.js              exercise questions
 │   │   └── glossary.js          reference tables and glossary
-│   ├── scenes/                  topology, stack, encap, subnet, sequence, cwnd, throughput, firewall engines
+│   ├── scenes/                  topology, stack, encap, subnet, sequence, cwnd, throughput, httprace, firewall engines
 │   └── views/                   tutorials, playground, exercises, reference
 └── docs/REVERSE_ENGINEERING.md   findings from studying the reference site
 ```

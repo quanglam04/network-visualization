@@ -300,6 +300,27 @@ const firewall = {
   'Well done: everything needed passes, and strangers stay outside.': 'Tốt lắm: thứ cần thiết đều được qua, còn người lạ ở lại bên ngoài.'
 };
 
+const httprace = {
+  'Fibre, nearby': 'Cáp quang, ở gần',
+  'Far away': 'Ở rất xa',
+  'Moving train': 'Trên tàu đang chạy',
+  '6 connections, one file each': '6 kết nối, mỗi cái một file',
+  '1 TCP connection, all files': '1 kết nối TCP, mọi file',
+  '1 QUIC connection, all files': '1 kết nối QUIC, mọi file',
+  'Files on the page': 'Số file của trang',
+  'INTERACTIVE · THE SAME PAGE, THREE TIMES': 'TƯƠNG TÁC · CÙNG MỘT TRANG, BA LẦN',
+  'Which version finishes first?': 'Phiên bản nào về đích trước?',
+  'Simplified: 20 Mbps, files of 18 KB, no slow start. Real differences are often smaller.': 'Đã đơn giản hóa: 20 Mbps, mỗi file 18 KB, không có slow start. Khác biệt thực tế thường nhỏ hơn.',
+  'A lost packet holds up every file in HTTP/2, but only one in HTTP/3: compare when half of the files are ready.': 'Một packet bị mất chặn mọi file trong HTTP/2, nhưng chỉ chặn một file trong HTTP/3: hãy so thời điểm xong một nửa.',
+  'HTTP/1.1 loses time because each connection must finish a file before it asks for the next.': 'HTTP/1.1 mất thời gian vì mỗi kết nối phải tải xong một file rồi mới hỏi file kế tiếp.',
+  'On a short, clean path the version hardly matters.': 'Trên đường truyền ngắn và sạch, phiên bản gần như không quan trọng.',
+  'With few files, HTTP/1.1 keeps up. HTTP/3 still saves one round trip at the start.': 'Với ít file, HTTP/1.1 vẫn theo kịp. HTTP/3 vẫn tiết kiệm một vòng lúc bắt đầu.',
+  'connecting…': 'đang kết nối…',
+  'loading…': 'đang tải…',
+  'half ready: {ms} ms': 'xong một nửa: {ms} ms',
+  '{n} of {total} files': '{n}/{total} file'
+};
+
 const topology = {
   /* scenes/iso.js */
   'Animated network diagram': 'Sơ đồ mạng động'
@@ -417,4 +438,4 @@ const reference = {
   'Search reference': 'Tìm trong trang tra cứu'
 };
 
-export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...topology, ...playground, ...exercises, ...reference };
+export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...topology, ...playground, ...exercises, ...reference };

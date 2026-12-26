@@ -169,6 +169,27 @@ const questionSource = [
     options: ['The pages you read', 'Your passwords', 'That you exchange encrypted data with the VPN gateway', 'The files on your computer'],
     answer: 2,
     why: 'The inner packet is encrypted. Only the outer packet, addressed to the gateway, is visible.'
+  },
+  {
+    topic: 'HTTP versions',
+    q: 'What does multiplexing in HTTP/2 mean?',
+    options: ['Every file gets its own TCP connection', 'Parts of many files share one connection', 'Files are sent twice for safety', 'The server chooses the fastest route'],
+    answer: 1,
+    why: 'HTTP/2 cuts messages into frames with a stream number, so that many files can be mixed on one connection.'
+  },
+  {
+    topic: 'HTTP versions',
+    q: 'One packet of an HTTP/2 connection is lost. What has to wait?',
+    options: ['Only the file in that packet', 'Nothing, HTTP/2 ignores losses', 'All files on the connection', 'Only the headers'],
+    answer: 2,
+    why: 'TCP delivers bytes strictly in order and does not know about files. QUIC, used by HTTP/3, delays only the affected stream.'
+  },
+  {
+    topic: 'HTTP versions',
+    q: 'Why can HTTP/3 start one round trip earlier than HTTP/2?',
+    options: ['It skips encryption', 'It uses shorter cables', 'QUIC sets up transport and TLS together', 'It does not need DNS'],
+    answer: 2,
+    why: 'With TCP, the handshake comes first and TLS after it. QUIC does both in the same round trip.'
   }
 ];
 

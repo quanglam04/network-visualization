@@ -411,7 +411,7 @@ const httpTls = {
       short: 'Recap', kind: 'recap', title: 'HTTP and TLS, wrapped up',
       body: [
         'HTTP defines the conversation — methods, status codes, headers and bodies. TLS protects it — verifying the server and encrypting everything that crosses the network.',
-        'You now know what happens after DNS returns an IP address, and how a conversation stays private. Next we look at the other side: what attackers try on a network, and how firewalls and VPNs stop them.'
+        'You now know what happens after DNS returns an IP address, and how a conversation stays private. But a page consists of dozens of files. Next we see how three versions of HTTP fetch them all, and why the newest one left TCP behind.'
       ],
       blocks: [{ type: 'checklist', tone: 'green', items: [
         'HTTP is a stateless request/response protocol',
