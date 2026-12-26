@@ -108,5 +108,6 @@ export default {
   'Transport & applications — TCP, UDP, NAT, performance, DNS, HTTP and TLS':
     'Transport & ứng dụng — TCP, UDP, NAT, hiệu năng, DNS, HTTP và TLS',
   'Capstone — the full life of a web request': 'Bài tổng hợp — trọn vẹn hành trình của một yêu cầu web',
-  'The whole path from laptop to server, ready for the rest of the course': 'Toàn bộ đường đi từ laptop tới máy chủ, sẵn sàng cho phần còn lại của khóa học'
+  'The whole path from laptop to server, ready for the rest of the course': 'Toàn bộ đường đi từ laptop tới máy chủ, sẵn sàng cho phần còn lại của khóa học',
+  'Security — common attacks, firewalls and VPNs': 'Bảo mật — các kiểu tấn công thường gặp, tường lửa và VPN'
 };

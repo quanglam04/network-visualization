@@ -166,5 +166,17 @@ export default {
   'mtr host': 'mtr host',
   'Loss and delay at every hop, updated live': 'Mất gói và độ trễ tại từng hop, cập nhật liên tục',
   'iperf3 -c server': 'iperf3 -c server',
-  'Real throughput between two machines': 'Throughput thật giữa hai máy'
+  'Real throughput between two machines': 'Throughput thật giữa hai máy',
+  'ARP spoofing': 'Giả mạo ARP',
+  'False ARP replies that redirect local traffic through an attacker.': 'ARP reply giả nhằm chuyển lưu lượng cục bộ đi qua kẻ tấn công.',
+  'DDoS': 'DDoS',
+  'Distributed denial of service — many machines overload one target at the same time.': 'Distributed denial of service — nhiều máy cùng lúc làm quá tải một mục tiêu.',
+  'DMZ': 'DMZ',
+  'A separate network zone for servers that the public may reach.': 'Vùng mạng riêng cho các máy chủ mà công chúng được truy cập.',
+  'Firewall': 'Tường lửa (firewall)',
+  'Passes or drops packets according to an ordered list of rules.': 'Cho qua hoặc bỏ packet theo một danh sách quy tắc có thứ tự.',
+  'Man-in-the-middle': 'Man-in-the-middle (kẻ đứng giữa)',
+  'An attacker who secretly passes on, and can read or change, the traffic of two sides.': 'Kẻ tấn công lén chuyển tiếp, và có thể đọc hoặc sửa, lưu lượng của hai bên.',
+  'VPN': 'VPN',
+  'Virtual Private Network — encrypted packets inside other packets, joining distant networks.': 'Virtual Private Network — packet mã hóa nằm trong packet khác, nối các mạng ở xa nhau.'
 };

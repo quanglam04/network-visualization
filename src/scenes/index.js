@@ -4,6 +4,7 @@ import { mountEncap } from './encap.js';
 import { mountSubnet } from './subnet.js';
 import { mountSequence } from './sequence.js';
 import { mountCwnd } from './cwnd.js';
+import { mountFirewall } from './firewall.js';
 import { mountThroughput } from './throughput.js';
 
 /** Mounts one declarative scene into `container` and returns { update(t), duration, animated }. */
@@ -18,6 +19,7 @@ export function mountScene(container, scene) {
     case 'sequence': return mountSequence(container, spec);
     case 'cwnd': return mountCwnd(container, spec);
     case 'throughput': return mountThroughput(container, spec);
+    case 'firewall': return mountFirewall(container);
     default: return mountTopology(container, spec);
   }
 }

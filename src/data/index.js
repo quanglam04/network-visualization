@@ -7,6 +7,8 @@ import { icmpMtu } from './lessons/icmp-mtu.js';
 import { ipv6 } from './lessons/ipv6.js';
 import { natPortForwarding } from './lessons/nat-port-forwarding.js';
 import { tcpCongestionControl } from './lessons/tcp-congestion-control.js';
+import { networkAttacks } from './lessons/network-attacks.js';
+import { firewallsVpn } from './lessons/firewalls-vpn.js';
 import { networkPerformance } from './lessons/network-performance.js';
 import { localize, forLang, tLabels } from '../i18n/index.js';
 import viChapters from '../i18n/vi/chapters.js';
@@ -21,6 +23,7 @@ const chapterSource = [
   { id: 'network', title: 'The Network Layer', icon: 'network', lessons: [ipAddressing, dhcp, routing, icmpMtu, ipv6] },
   { id: 'transport', title: 'The Transport Layer', icon: 'send', lessons: [tcpVsUdp, natPortForwarding, tcpReliability, tcpCongestionControl, networkPerformance] },
   { id: 'application', title: 'The Application Layer', icon: 'globe', lessons: appLessons.slice(0, 2) },
+  { id: 'security', title: 'Network Security', icon: 'shield', lessons: [networkAttacks, firewallsVpn] },
   { id: 'capstone', title: 'Capstone', icon: 'flag', lessons: appLessons.slice(2) }
 ];
 

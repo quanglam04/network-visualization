@@ -5,5 +5,6 @@ export default {
   'The Network Layer': 'Tầng Network',
   'The Transport Layer': 'Tầng Transport',
   'The Application Layer': 'Tầng Application',
+  'Network Security': 'Bảo mật mạng',
   'Capstone': 'Bài tổng hợp'
 };

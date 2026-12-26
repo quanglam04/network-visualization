@@ -77,14 +77,18 @@ const referenceSource = [
   {
     id: 'glossary', title: 'Glossary', icon: 'book-open', type: 'terms',
     items: [
+      { term: 'ARP spoofing', text: 'False ARP replies that redirect local traffic through an attacker.' },
       { term: 'Bandwidth', text: 'How much data a link can carry per second — usually bits per second.' },
       { term: 'Broadcast', text: 'A frame sent to every device on a local network (MAC FF:FF:FF:FF:FF:FF).' },
       { term: 'CIDR', text: 'Classless Inter-Domain Routing — writes an address and prefix length, e.g. 192.168.1.0/24.' },
       { term: 'Collision domain', text: 'A set of devices whose simultaneous transmissions can interfere. A switch port is its own.' },
       { term: 'Congestion window', text: 'How much unacknowledged data a TCP sender dares to have on the way; shrinks when packets are lost.' },
+      { term: 'DDoS', text: 'Distributed denial of service — many machines overload one target at the same time.' },
       { term: 'Default gateway', text: 'The router a host sends packets to when the destination is off its local network.' },
       { term: 'DHCP', text: 'Dynamic Host Configuration Protocol — hands out address, mask, gateway and DNS server.' },
+      { term: 'DMZ', text: 'A separate network zone for servers that the public may reach.' },
       { term: 'Encapsulation', text: 'Wrapping data in a header (and sometimes trailer) as it moves down the layers.' },
+      { term: 'Firewall', text: 'Passes or drops packets according to an ordered list of rules.' },
       { term: 'Frame', text: 'A Layer 2 unit carrying a packet plus Ethernet header and checksum.' },
       { term: 'Full-duplex', text: 'Both ends can send and receive at the same time without collisions.' },
       { term: 'Hop', text: 'One router-to-router step on the path to a destination.' },
@@ -93,6 +97,7 @@ const referenceSource = [
       { term: 'Latency', text: 'How long data takes to travel from source to destination.' },
       { term: 'Link-local address', text: 'An address valid only on one link: 169.254.0.0/16 or fe80::/10.' },
       { term: 'MAC address', text: 'A 48-bit hardware address used to deliver frames on one local link.' },
+      { term: 'Man-in-the-middle', text: 'An attacker who secretly passes on, and can read or change, the traffic of two sides.' },
       { term: 'MSS', text: 'Maximum Segment Size — the most data one TCP segment may carry, usually 1460 bytes.' },
       { term: 'MTU', text: 'Maximum Transmission Unit — the largest frame a link will carry.' },
       { term: 'NAT', text: 'Network Address Translation — rewriting addresses, usually private → public, at a router.' },
@@ -106,7 +111,8 @@ const referenceSource = [
       { term: 'Subnet mask', text: 'A 32-bit number marking which address bits are network and which are host.' },
       { term: 'Throughput', text: 'The data rate you really get; at most the bandwidth.' },
       { term: 'TTL', text: 'Time To Live — a hop counter that drops by one at each router.' },
-      { term: 'VLAN', text: 'A virtual LAN: ports grouped into separate broadcast domains on one switch.' }
+      { term: 'VLAN', text: 'A virtual LAN: ports grouped into separate broadcast domains on one switch.' },
+      { term: 'VPN', text: 'Virtual Private Network — encrypted packets inside other packets, joining distant networks.' }
     ]
   }
 ];

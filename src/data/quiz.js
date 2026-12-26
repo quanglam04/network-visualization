@@ -141,6 +141,34 @@ const questionSource = [
     options: ['1 KB', '64 KB', '12.5 MB', '1 GB'],
     answer: 2,
     why: 'Bandwidth × delay: 1,000,000,000 bits/s × 0.1 s = 100,000,000 bits = 12.5 MB.'
+  },
+  {
+    topic: 'Security',
+    q: 'Someone on the same Wi-Fi uses ARP spoofing. What still protects the content of your banking session?',
+    options: ['The Wi-Fi name', 'TLS', 'The TTL', 'The subnet mask'],
+    answer: 1,
+    why: 'The attacker can sit in the middle, but TLS encrypts the data and the certificate reveals a fake server.'
+  },
+  {
+    topic: 'Security',
+    q: 'Why does DDoS amplification use UDP and not TCP?',
+    options: ['UDP is encrypted', 'TCP packets are too small', 'UDP has no handshake that would reveal a forged source address', 'UDP has no port numbers'],
+    answer: 2,
+    why: 'With TCP, the forged sender would have to complete the handshake, and that answer goes to someone else.'
+  },
+  {
+    topic: 'Firewalls',
+    q: 'A rule list begins with “deny all”, followed by “allow port 443”. What happens to web traffic?',
+    options: ['It is allowed', 'It is blocked', 'It is allowed only at night', 'It is encrypted'],
+    answer: 1,
+    why: 'Rules are read from the top and the first match decides, so the second rule is never reached.'
+  },
+  {
+    topic: 'VPN',
+    q: 'You use a VPN on hotel Wi-Fi. What can the hotel still see?',
+    options: ['The pages you read', 'Your passwords', 'That you exchange encrypted data with the VPN gateway', 'The files on your computer'],
+    answer: 2,
+    why: 'The inner packet is encrypted. Only the outer packet, addressed to the gateway, is visible.'
   }
 ];
 

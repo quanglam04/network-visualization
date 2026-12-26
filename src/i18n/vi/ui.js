@@ -270,6 +270,36 @@ const graphs = {
   'Waiting for round trips makes up <b>{share}%</b> of the small page.': 'Việc chờ các vòng khứ hồi chiếm <b>{share}%</b> thời gian tải trang nhỏ.'
 };
 
+const firewall = {
+  'INTERACTIVE · FIREWALL RULES': 'TƯƠNG TÁC · QUY TẮC TƯỜNG LỬA',
+  'The first matching rule decides': 'Quy tắc khớp đầu tiên quyết định',
+  'Start over': 'Làm lại',
+  'Rules, from top to bottom': 'Quy tắc, từ trên xuống',
+  'Arriving packets': 'Packet đi tới',
+  'Replies to connections we opened': 'Câu trả lời cho kết nối ta đã mở',
+  'Anyone → web server, port 443': 'Bất kỳ ai → web server, port 443',
+  'Office → SSH, port 22': 'Văn phòng → SSH, port 22',
+  'Everything (just for testing…)': 'Tất cả (chỉ để thử thôi…)',
+  'Everything': 'Tất cả',
+  'allow': 'cho phép',
+  'deny': 'chặn',
+  'Visitor → website': 'Khách → trang web',
+  'Admin in the office → SSH': 'Quản trị viên ở văn phòng → SSH',
+  'Reply to our update download': 'Trả lời cho lượt tải cập nhật của ta',
+  'Stranger → SSH': 'Người lạ → SSH',
+  'Stranger → database': 'Người lạ → cơ sở dữ liệu',
+  'Move up: {rule}': 'Đưa lên: {rule}',
+  'Move down: {rule}': 'Đưa xuống: {rule}',
+  'rule {n}: {rule}': 'quy tắc {n}: {rule}',
+  'no rule matches': 'không quy tắc nào khớp',
+  'passes': 'được qua',
+  'dropped': 'bị bỏ',
+  'Two problems at once: strangers get in, and wanted traffic is blocked.': 'Hai vấn đề cùng lúc: người lạ vào được, còn lưu lượng cần thiết bị chặn.',
+  'Careful: strangers get in ({n} of 2).': 'Cẩn thận: người lạ vào được ({n} trên 2).',
+  'Safe but broken: wanted traffic is blocked ({n} of 3).': 'An toàn nhưng hỏng việc: lưu lượng cần thiết bị chặn ({n} trên 3).',
+  'Well done: everything needed passes, and strangers stay outside.': 'Tốt lắm: thứ cần thiết đều được qua, còn người lạ ở lại bên ngoài.'
+};
+
 const topology = {
   /* scenes/iso.js */
   'Animated network diagram': 'Sơ đồ mạng động'
@@ -387,4 +417,4 @@ const reference = {
   'Search reference': 'Tìm trong trang tra cứu'
 };
 
-export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...topology, ...playground, ...exercises, ...reference };
+export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...topology, ...playground, ...exercises, ...reference };

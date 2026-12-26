@@ -124,6 +124,7 @@ const whatIsANetwork = {
         'Link layer — Ethernet, switches, MAC addresses and ARP',
         'Network layer — IP addresses, DHCP, routing, ICMP and IPv6',
         'Transport & applications — TCP, UDP, NAT, performance, DNS, HTTP and TLS',
+        'Security — common attacks, firewalls and VPNs',
         'Capstone — the full life of a web request'
       ] }],
       scene: l1Scene({ aria: 'The whole path from laptop to server, ready for the rest of the course', active: ['client', 'switch', 'router', 'cloud', 'server'], flows: l1Journey(6.0) })

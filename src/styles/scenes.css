@@ -325,6 +325,32 @@
   .limit-row { grid-template-columns: 78px minmax(0, 1fr) 92px; gap: 8px; font-size: 11.4px; }
 }
 
+/* ---------- Interactive firewall ---------- */
+.fw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+.fw-grid h4 { margin-bottom: 7px; font-size: 11.6px; font-weight: 650; color: var(--ink-muted); }
+.fw-grid ol, .fw-grid ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.fw-grid li { display: flex; align-items: center; gap: 9px; min-height: 50px; padding: 7px 10px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--card-line); font-size: 12.2px; line-height: 1.35; color: var(--ink-soft); }
+.fw-rules label { flex: 1; display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.fw-rules input { width: 16px; height: 16px; flex: none; accent-color: var(--accent-strong); }
+.fw-rules b { color: var(--green); }
+.fw-rules [data-allow="false"] b { color: var(--red); }
+.fw-rules .is-off span { opacity: .55; }
+.fw-move { display: flex; gap: 4px; }
+.fw-move button { width: 28px; height: 30px; border-radius: 8px; border: 1px solid var(--card-line); background: var(--surface-sunken); color: var(--ink-soft); font-size: 14px; }
+.fw-move button:disabled { opacity: .3; cursor: default; }
+.fw-verdict { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--red-wash); color: var(--red); }
+[data-pass="true"] .fw-verdict { background: var(--green-wash); color: var(--green); }
+.fw-packets li.is-wrong { border-color: var(--red); }
+.fw-packets b { color: var(--ink-strong); font-weight: 640; }
+.fw-packets code { font-size: 10.6px; color: var(--ink-muted); }
+.fw-packets small { display: block; font-size: 11px; color: var(--ink-muted); }
+.fw-lab .subnet-note { font-weight: 620; color: var(--green); }
+.fw-lab .subnet-note[data-state="bad"] { color: var(--red); }
+@media (max-width: 560px) {
+  .fw-grid { grid-template-columns: 1fr; }
+  .stage:has(.fw-lab) { height: 860px; }
+}
+
 /* ---------- Message sequence diagrams ---------- */
 .seq-kicker { fill: var(--accent-icon); font-size: 10.6px; font-weight: 720; letter-spacing: .12em; }
 .seq-life { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 7; stroke-linecap: round; }

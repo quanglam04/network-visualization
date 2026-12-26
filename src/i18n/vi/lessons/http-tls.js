@@ -173,8 +173,8 @@ export default {
   'HTTP and TLS, wrapped up': 'Tổng kết HTTP và TLS',
   'HTTP defines the conversation — methods, status codes, headers and bodies. TLS protects it — verifying the server and encrypting everything that crosses the network.':
     'HTTP định nghĩa cuộc trò chuyện — phương thức, mã trạng thái, header và body. TLS bảo vệ nó — xác minh máy chủ và mã hóa mọi thứ đi qua mạng.',
-  'You now know what happens after DNS returns an IP address. In the final lesson we put every piece together and follow one web request from the moment you press Enter.':
-    'Giờ bạn đã biết chuyện gì xảy ra sau khi DNS trả về địa chỉ IP. Ở bài cuối, ta ghép mọi mảnh lại và theo chân một request web từ lúc bạn nhấn Enter.',
+  'You now know what happens after DNS returns an IP address, and how a conversation stays private. Next we look at the other side: what attackers try on a network, and how firewalls and VPNs stop them.':
+    'Giờ bạn đã biết điều gì xảy ra sau khi DNS trả về địa chỉ IP, và cuộc trò chuyện được giữ kín ra sao. Tiếp theo ta nhìn sang phía bên kia: kẻ tấn công thử những gì trên mạng, và tường lửa cùng VPN ngăn chúng thế nào.',
   'HTTP is a stateless request/response protocol': 'HTTP là giao thức request/response phi trạng thái',
   'Methods say what to do; status codes say how it went': 'Phương thức nói cần làm gì; mã trạng thái nói kết quả ra sao',
   'HTTPS is HTTP carried inside a TLS-encrypted channel': 'HTTPS là HTTP đi bên trong một kênh mã hóa bằng TLS',
