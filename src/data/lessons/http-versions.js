@@ -286,7 +286,7 @@ export const httpVersions = {
       title: 'HTTP versions, wrapped up',
       body: [
         'Each version removed a queue. HTTP/1.1 let connections be reused, HTTP/2 let many files share one, and HTTP/3 made sure that a lost packet holds up only its own file.',
-        'Your data now travels fast and encrypted. Next we look at the other side: what attackers try on a network, and how firewalls and VPNs stop them.'
+        'So far one server answered everyone. But what if it stands on another continent, has too much to do, or fails? Next we see what big websites put in front of their servers.'
       ],
       blocks: [
         {

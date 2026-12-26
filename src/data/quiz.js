@@ -190,6 +190,27 @@ const questionSource = [
     options: ['It skips encryption', 'It uses shorter cables', 'QUIC sets up transport and TLS together', 'It does not need DNS'],
     answer: 2,
     why: 'With TCP, the handshake comes first and TLS after it. QUIC does both in the same round trip.'
+  },
+  {
+    topic: 'Load balancing',
+    q: 'One of three servers is much slower. Which method copes best?',
+    options: ['Round robin', 'Least connections', 'Always the first server', 'A random port'],
+    answer: 1,
+    why: 'It gives the next request to the server with the least to do, so the slow one automatically gets fewer.'
+  },
+  {
+    topic: 'CDN',
+    q: 'Why does a CDN help even when the file is not in its cache?',
+    options: ['It compresses every file to zero', 'Connection setup happens with a nearby server', 'The origin server becomes faster', 'It skips DNS'],
+    answer: 1,
+    why: 'TCP and TLS need only short round trips to the edge. A single trip goes to the origin, over a connection that is already open.'
+  },
+  {
+    topic: 'Caching',
+    q: 'What does “Cache-Control: no-cache” tell a cache?',
+    options: ['Never store this answer', 'Delete all copies', 'Store it, but check with the server before using it', 'Store it forever'],
+    answer: 2,
+    why: 'The name is misleading. Only no-store forbids keeping a copy.'
   }
 ];
 

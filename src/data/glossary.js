@@ -77,9 +77,11 @@ const referenceSource = [
   {
     id: 'glossary', title: 'Glossary', icon: 'book-open', type: 'terms',
     items: [
+      { term: 'Anycast', text: 'One address announced from many places; routing leads each packet to the nearest.' },
       { term: 'ARP spoofing', text: 'False ARP replies that redirect local traffic through an attacker.' },
       { term: 'Bandwidth', text: 'How much data a link can carry per second — usually bits per second.' },
       { term: 'Broadcast', text: 'A frame sent to every device on a local network (MAC FF:FF:FF:FF:FF:FF).' },
+      { term: 'CDN', text: 'Content Delivery Network — servers around the world that keep copies near the visitors.' },
       { term: 'CIDR', text: 'Classless Inter-Domain Routing — writes an address and prefix length, e.g. 192.168.1.0/24.' },
       { term: 'Collision domain', text: 'A set of devices whose simultaneous transmissions can interfere. A switch port is its own.' },
       { term: 'Congestion window', text: 'How much unacknowledged data a TCP sender dares to have on the way; shrinks when packets are lost.' },
@@ -97,6 +99,7 @@ const referenceSource = [
       { term: 'Jitter', text: 'How much the delay varies from packet to packet.' },
       { term: 'Latency', text: 'How long data takes to travel from source to destination.' },
       { term: 'Link-local address', text: 'An address valid only on one link: 169.254.0.0/16 or fe80::/10.' },
+      { term: 'Load balancer', text: 'Shares incoming requests between several servers.' },
       { term: 'MAC address', text: 'A 48-bit hardware address used to deliver frames on one local link.' },
       { term: 'Man-in-the-middle', text: 'An attacker who secretly passes on, and can read or change, the traffic of two sides.' },
       { term: 'MSS', text: 'Maximum Segment Size — the most data one TCP segment may carry, usually 1460 bytes.' },
@@ -109,6 +112,7 @@ const referenceSource = [
       { term: 'Port forwarding', text: 'A NAT rule that sends connections arriving at one public port to a device inside.' },
       { term: 'Prefix', text: 'The number of leading network bits in a CIDR address.' },
       { term: 'QUIC', text: 'An encrypted transport with independent streams on top of UDP; the basis of HTTP/3.' },
+      { term: 'Reverse proxy', text: 'A server that takes requests on behalf of the servers behind it.' },
       { term: 'RTT', text: 'Round-trip time — how long a packet takes to reach a host and come back.' },
       { term: 'Segment', text: 'A Layer 4 unit produced by TCP; UDP produces datagrams.' },
       { term: 'Subnet mask', text: 'A 32-bit number marking which address bits are network and which are host.' },

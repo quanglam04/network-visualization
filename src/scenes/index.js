@@ -5,6 +5,8 @@ import { mountSubnet } from './subnet.js';
 import { mountSequence } from './sequence.js';
 import { mountCwnd } from './cwnd.js';
 import { mountHttpRace } from './httprace.js';
+import { mountBalancer } from './balancer.js';
+import { mountCdnMap } from './cdnmap.js';
 import { mountFirewall } from './firewall.js';
 import { mountThroughput } from './throughput.js';
 
@@ -21,6 +23,8 @@ export function mountScene(container, scene) {
     case 'cwnd': return mountCwnd(container, spec);
     case 'throughput': return mountThroughput(container, spec);
     case 'httprace': return mountHttpRace(container, spec);
+    case 'balancer': return mountBalancer(container);
+    case 'cdnmap': return mountCdnMap(container);
     case 'firewall': return mountFirewall(container);
     default: return mountTopology(container, spec);
   }

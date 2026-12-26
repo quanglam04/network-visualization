@@ -192,8 +192,8 @@ export default {
   'HTTP versions, wrapped up': 'Tổng kết các phiên bản HTTP',
   'Each version removed a queue. HTTP/1.1 let connections be reused, HTTP/2 let many files share one, and HTTP/3 made sure that a lost packet holds up only its own file.':
     'Mỗi phiên bản xóa đi một hàng chờ. HTTP/1.1 cho phép dùng lại kết nối, HTTP/2 cho nhiều file dùng chung một kết nối, và HTTP/3 bảo đảm một packet bị mất chỉ chặn file của chính nó.',
-  'Your data now travels fast and encrypted. Next we look at the other side: what attackers try on a network, and how firewalls and VPNs stop them.':
-    'Giờ dữ liệu của bạn đi vừa nhanh vừa được mã hóa. Tiếp theo ta nhìn sang phía bên kia: kẻ tấn công thử những gì trên mạng, và tường lửa cùng VPN ngăn chúng thế nào.',
+  'So far one server answered everyone. But what if it stands on another continent, has too much to do, or fails? Next we see what big websites put in front of their servers.':
+    'Tới giờ, một máy chủ trả lời tất cả. Nhưng nếu nó ở lục địa khác, quá nhiều việc, hoặc bị hỏng thì sao? Tiếp theo ta xem các trang web lớn đặt gì phía trước máy chủ của họ.',
   'HTTP/1.1: one file at a time per connection, up to six connections': 'HTTP/1.1: mỗi kết nối một file mỗi lượt, tới sáu kết nối',
   'HTTP/2: many streams on one TCP connection': 'HTTP/2: nhiều stream trên một kết nối TCP',
   'TCP keeps everything in order, so one loss stops all streams': 'TCP giữ thứ tự mọi thứ, nên một lần mất gói chặn mọi stream',

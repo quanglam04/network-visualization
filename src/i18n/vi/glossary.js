@@ -184,5 +184,13 @@ export default {
   'Multiplexing': 'Multiplexing (ghép kênh)',
   'Mixing the pieces of many messages on one connection.': 'Trộn các mảnh của nhiều thông điệp trên một kết nối.',
   'QUIC': 'QUIC',
-  'An encrypted transport with independent streams on top of UDP; the basis of HTTP/3.': 'Giao thức vận chuyển có mã hóa với các stream độc lập trên UDP; nền tảng của HTTP/3.'
+  'An encrypted transport with independent streams on top of UDP; the basis of HTTP/3.': 'Giao thức vận chuyển có mã hóa với các stream độc lập trên UDP; nền tảng của HTTP/3.',
+  'Anycast': 'Anycast',
+  'One address announced from many places; routing leads each packet to the nearest.': 'Một địa chỉ được công bố từ nhiều nơi; định tuyến dẫn mỗi packet tới nơi gần nhất.',
+  'CDN': 'CDN',
+  'Content Delivery Network — servers around the world that keep copies near the visitors.': 'Content Delivery Network — các máy chủ khắp thế giới giữ bản sao gần người xem.',
+  'Load balancer': 'Load balancer (bộ cân bằng tải)',
+  'Shares incoming requests between several servers.': 'Chia các request đi tới cho nhiều máy chủ.',
+  'Reverse proxy': 'Reverse proxy',
+  'A server that takes requests on behalf of the servers behind it.': 'Máy chủ nhận request thay cho các máy chủ phía sau nó.'
 };

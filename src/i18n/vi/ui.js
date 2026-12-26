@@ -321,6 +321,55 @@ const httprace = {
   '{n} of {total} files': '{n}/{total} file'
 };
 
+const balancing = {
+  'INTERACTIVE · LOAD BALANCER': 'TƯƠNG TÁC · LOAD BALANCER',
+  'Break a server and see what happens': 'Cho một máy chủ hỏng và xem chuyện gì xảy ra',
+  'How the next server is chosen': 'Cách chọn máy chủ kế tiếp',
+  'In turn': 'Lần lượt',
+  'Least busy': 'Ít việc nhất',
+  'Server {name}': 'Máy chủ {name}',
+  'older, 2.5 times slower': 'máy cũ, chậm hơn 2,5 lần',
+  '1 second per request': '1 giây mỗi request',
+  'Load': 'Tải',
+  'Response time, latest 20': 'Thời gian phản hồi, 20 lượt gần nhất',
+  'Waiting in queues': 'Đang chờ trong hàng đợi',
+  'Failed requests': 'Request thất bại',
+  'Every server is down. No balancer can help now.': 'Mọi máy chủ đều hỏng. Giờ load balancer nào cũng bó tay.',
+  'The balancer has not noticed yet: some requests still go to the broken server.': 'Load balancer chưa nhận ra: một số request vẫn đi tới máy hỏng.',
+  'The server is back. After a successful health check it gets requests again.': 'Máy chủ đã trở lại. Sau một lần health check thành công, nó sẽ lại nhận request.',
+  'Server C gets as many requests as the others, but is too slow for them. Try “Least busy”.': 'Máy chủ C nhận số request bằng các máy khác, nhưng quá chậm để xử lý. Hãy thử “Ít việc nhất”.',
+  'More arrives than the servers can handle. Only more servers, or less load, will help.': 'Request tới nhiều hơn sức xử lý. Chỉ có thêm máy chủ hoặc giảm tải mới giúp được.',
+  'The health check has removed the broken server. The others carry on, and visitors notice nothing.': 'Health check đã loại máy hỏng. Các máy còn lại tiếp tục, và khách không nhận ra gì.',
+  'All servers are healthy. Break one!': 'Mọi máy chủ đều khỏe. Hãy cho một máy hỏng!',
+  'healthy': 'khỏe',
+  'being checked…': 'đang kiểm tra…',
+  'broken, unnoticed!': 'hỏng, chưa ai biết!',
+  'taken out': 'đã bị loại',
+  'queue: {n}': 'hàng đợi: {n}',
+  'done: {n}': 'đã xong: {n}',
+  'Break': 'Cho hỏng',
+  'Repair': 'Sửa',
+  '{n} requests per second': '{n} request mỗi giây',
+  'Hanoi': 'Hà Nội',
+  'Singapore': 'Singapore',
+  'Tokyo': 'Tokyo',
+  'Frankfurt': 'Frankfurt',
+  'San Francisco': 'San Francisco',
+  'São Paulo': 'São Paulo',
+  'INTERACTIVE · VISITORS AROUND THE WORLD': 'TƯƠNG TÁC · KHÁCH KHẮP THẾ GIỚI',
+  'The server is in Hanoi. How long do visitors wait?': 'Máy chủ ở Hà Nội. Khách phải chờ bao lâu?',
+  'Without CDN': 'Không có CDN',
+  'With CDN': 'Có CDN',
+  'Time until the first byte arrives. The thin line shows the wait without CDN.': 'Thời gian tới khi byte đầu tiên về. Vạch mảnh là thời gian chờ khi không có CDN.',
+  'Found in the cache': 'Có sẵn trong cache',
+  'Average wait': 'Chờ trung bình',
+  'Farthest visitor': 'Khách ở xa nhất',
+  'Requests reaching Hanoi': 'Request về tới Hà Nội',
+  'Three round trips to Hanoi: the farther away, the longer the wait, whatever the bandwidth.': 'Ba vòng khứ hồi tới Hà Nội: càng xa càng chờ lâu, bất kể băng thông.',
+  'Even with an empty cache the CDN helps: connections are set up nearby, and only one trip goes to Hanoi.': 'Ngay cả khi cache trống, CDN vẫn có ích: kết nối được mở ở gần, và chỉ một vòng đi tới Hà Nội.',
+  'Most visitors are served nearby. Someone next to the server gains nothing; the farthest gain the most.': 'Đa số khách được phục vụ ở gần. Người ở ngay cạnh máy chủ không được lợi gì; người ở xa nhất được lợi nhiều nhất.'
+};
+
 const topology = {
   /* scenes/iso.js */
   'Animated network diagram': 'Sơ đồ mạng động'
@@ -438,4 +487,4 @@ const reference = {
   'Search reference': 'Tìm trong trang tra cứu'
 };
 
-export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...topology, ...playground, ...exercises, ...reference };
+export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...balancing, ...topology, ...playground, ...exercises, ...reference };

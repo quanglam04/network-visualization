@@ -15,6 +15,7 @@ import natPortForwarding from './nat-port-forwarding.js';
 import tcpCongestionControl from './tcp-congestion-control.js';
 import networkPerformance from './network-performance.js';
 import httpVersions from './http-versions.js';
+import cdnLoadBalancing from './cdn-load-balancing.js';
 import networkAttacks from './network-attacks.js';
 import firewallsVpn from './firewalls-vpn.js';
 import dns from './dns.js';
@@ -38,6 +39,7 @@ export default {
   'tcp-congestion-control': tcpCongestionControl,
   'network-performance': networkPerformance,
   'http-versions': httpVersions,
+  'cdn-load-balancing': cdnLoadBalancing,
   'network-attacks': networkAttacks,
   'firewalls-vpn': firewallsVpn,
   'dns': dns,
