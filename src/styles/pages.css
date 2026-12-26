@@ -117,3 +117,4 @@
   .quiz-card { padding: 18px; }
   .quiz-option { font-size: 12.8px; }
 }
+.quiz-sets { max-width: 420px; margin: 0 auto 16px; }

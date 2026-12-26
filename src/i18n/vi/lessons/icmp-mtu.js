@@ -137,8 +137,8 @@ export default {
   'ICMP and MTU, wrapped up': 'Tổng kết ICMP và MTU',
   'ICMP is the feedback channel of IP. Ping asks for an answer, traceroute provokes errors on purpose, and Path MTU Discovery listens for “too big”.':
     'ICMP là kênh phản hồi của IP. Ping xin một câu trả lời, traceroute cố tình gây lỗi, và Path MTU Discovery lắng nghe thông báo “quá lớn”.',
-  'All of this was IPv4. Its successor, IPv6, keeps the same ideas but changes the addresses, and gives ICMP even more to do.':
-    'Tất cả những điều trên là IPv4. Người kế nhiệm là IPv6 giữ nguyên các ý tưởng đó nhưng thay đổi địa chỉ, và giao cho ICMP còn nhiều việc hơn.',
+  'That completes the network layer: packets reach the right host, and you hear about it if they do not. Next we climb to Layer 4 and ask which *program* on that host should get them.':
+    'Vậy là xong tầng Network: packet tới đúng host, và bạn được báo nếu chúng không tới. Tiếp theo ta lên Layer 4 và hỏi *chương trình* nào trên host đó sẽ nhận chúng.',
   'ICMP reports problems; it does not resend anything': 'ICMP báo vấn đề chứ không gửi lại gì',
   'Ping measures RTT and loss': 'Ping đo RTT và tỉ lệ mất gói',
   'Traceroute raises TTL step by step to reveal each router': 'Traceroute tăng TTL từng bước để làm lộ từng router',

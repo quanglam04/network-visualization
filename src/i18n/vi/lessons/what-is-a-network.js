@@ -104,11 +104,12 @@ export default {
   'Foundations — what a network is and how layered models work': 'Nền tảng — mạng là gì và mô hình phân tầng hoạt động ra sao',
   'Link layer — Ethernet, switches, MAC addresses, ARP and Wi-Fi':
     'Tầng Link — Ethernet, switch, địa chỉ MAC, ARP và Wi-Fi',
-  'Network layer — IP addresses, DHCP, routing, ICMP and IPv6':
-    'Tầng Network — địa chỉ IP, DHCP, định tuyến, ICMP và IPv6',
-  'Transport & applications — TCP, UDP, NAT, performance, DNS, HTTP and TLS':
-    'Transport & ứng dụng — TCP, UDP, NAT, hiệu năng, DNS, HTTP và TLS',
+  'Network layer — IP addresses, DHCP, routing and ICMP':
+    'Tầng Network — địa chỉ IP, DHCP, định tuyến và ICMP',
+  'Transport & applications — TCP, UDP, NAT, DNS, HTTP and TLS':
+    'Transport & ứng dụng — TCP, UDP, NAT, DNS, HTTP và TLS',
   'Capstone — the full life of a web request': 'Bài tổng hợp — trọn vẹn hành trình của một yêu cầu web',
   'The whole path from laptop to server, ready for the rest of the course': 'Toàn bộ đường đi từ laptop tới máy chủ, sẵn sàng cho phần còn lại của khóa học',
-  'Security — common attacks, firewalls and VPNs': 'Bảo mật — các kiểu tấn công thường gặp, tường lửa và VPN'
+  'Extra lessons — IPv6, performance, security and more, whenever you are curious':
+    'Bài mở rộng — IPv6, hiệu năng, bảo mật và nhiều thứ khác, khi nào bạn tò mò'
 };

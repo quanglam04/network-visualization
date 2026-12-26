@@ -1,4 +1,6 @@
-import { chapters, lessons, getLesson, getLessonIndex, getChapter, nextLesson, prevLesson, totalSteps, kindLabels } from '../data/index.js';
+import {
+  chapters, lessons, coreLessons, extraLessons, coreSteps, getLesson, getChapter, nextLesson, prevLesson, nextCoreLesson, extrasAfter, kindLabels
+} from '../data/index.js';
 import { icon } from '../lib/icons.js';
 import { fmt, escapeHtml } from '../lib/text.js';
 import { markVisited, getVisited, isLessonDone, setLastLesson } from '../lib/store.js';
@@ -28,7 +30,7 @@ function tocMarkup() {
       <div class="toc-lesson" data-lesson="${lesson.id}">
         <a href="${lessonHash(lesson.id, 1)}" data-goto="${lessonHash(lesson.id, 1)}">
           <span class="toc-mark">${icon('check', { size: 10, stroke: 3 })}</span>
-          <span class="toc-lesson__title">${escapeHtml(lesson.title)}</span>
+          <span class="toc-lesson__title">${escapeHtml(lesson.title)}${lesson.extra ? ` <span class="extra-tag">${t('Extra')}</span>` : ''}</span>
         </a>
       </div>`).join('');
     return `
@@ -50,7 +52,7 @@ function buildShell() {
     <aside class="sidebar" aria-label="${t('Course contents')}">
       <div class="tree-root">
         <span class="tree-root__icon">${icon('network', { size: 18 })}</span>
-        <div><div class="tree-root__title">Net Visualized</div><div class="tree-root__meta">${t('{n} lessons · {steps} steps', { n: lessons.length, steps: totalSteps })}</div></div>
+        <div><div class="tree-root__title">Net Visualized</div><div class="tree-root__meta">${t('{n} core lessons · {extra} extra', { n: coreLessons.length, extra: extraLessons.length })}</div></div>
         <button type="button" class="drawer-close" data-action="menu-close" aria-label="${t('Close menu')}">${icon('x', { size: 18 })}</button>
       </div>
       <nav class="toc" aria-label="${t('Lessons')}">${tocMarkup()}</nav>
@@ -60,7 +62,7 @@ function buildShell() {
           <span class="progress-num">0%</span>
         </div>
         <div class="course-progress__body">
-          <div class="course-progress__label"><b>${t('Course progress')}</b><span class="progress-label">0 / ${totalSteps}</span></div>
+          <div class="course-progress__label"><b>${t('Course progress')}</b><span class="progress-label">0 / ${coreSteps}</span></div>
           <div class="meter"><i class="progress-meter"></i></div>
         </div>
       </div>
@@ -156,12 +158,12 @@ function refreshToc(lesson) {
 function refreshProgress() {
   if (!els) return;
   let done = 0;
-  lessons.forEach((lesson) => { done += getVisited(lesson.id).length; });
-  const pct = Math.round((done / totalSteps) * 100);
+  coreLessons.forEach((lesson) => { done += getVisited(lesson.id).length; });
+  const pct = Math.round((done / coreSteps) * 100);
   els.progressMeter.style.width = pct + '%';
   els.progressArc.setAttribute('stroke-dashoffset', String(69.1 * (1 - pct / 100)));
   els.progressNum.textContent = pct + '%';
-  els.progressLabel.textContent = `${done} / ${totalSteps}`;
+  els.progressLabel.textContent = `${done} / ${coreSteps}`;
 }
 
 function stopLoop() {
@@ -204,6 +206,19 @@ function mountCurrentScene(lesson, step) {
   }
 }
 
+/** Below the last step: extra lessons that fit here, or the way back to the core path. */
+function sideTrips(lesson) {
+  const link = (l, label = l.title) => `<a href="${lessonHash(l.id, 1)}" data-goto="${lessonHash(l.id, 1)}"><span>${escapeHtml(label)}</span>${icon('arrow-right', { size: 14 })}</a>`;
+  if (lesson.extra) {
+    const core = nextCoreLesson(lesson.id);
+    if (!core || core === nextLesson(lesson.id)) return '';
+    return `<nav class="side-trips"><h3>${t('Enough for now?')}</h3>${link(core, t('Back to the core path: {title}', { title: core.title }))}</nav>`;
+  }
+  const extras = extrasAfter(lesson.id);
+  if (!extras.length) return '';
+  return `<nav class="side-trips"><h3>${t('Curious? Extra lessons')}</h3><p>${t('Not needed for the lessons that follow.')}</p>${extras.map((l) => link(l)).join('')}</nav>`;
+}
+
 function renderStep(lesson, step, stepIndex) {
   const kind = step.kind || 'concept';
   els.kindPill.dataset.kind = kind;
@@ -212,7 +227,8 @@ function renderStep(lesson, step, stepIndex) {
   els.stepContent.innerHTML = `
     <h2 class="step-card__title">${fmt(step.title)}</h2>
     <div class="step-card__body">${(step.body || []).map((p) => `<p>${fmt(p)}</p>`).join('')}</div>
-    ${(step.blocks || []).map((block) => `<div class="step-block">${renderBlock(block)}</div>`).join('')}`;
+    ${(step.blocks || []).map((block) => `<div class="step-block">${renderBlock(block)}</div>`).join('')}
+    ${stepIndex === lesson.steps.length ? sideTrips(lesson) : ''}`;
   els.stepView.scrollTop = 0;
 }
 
@@ -229,9 +245,10 @@ function renderGoals(lesson, stepIndex) {
   }).join('');
 }
 
-function renderStepper(lesson, stepIndex, lessonNumber) {
+function renderStepper(lesson, stepIndex) {
   els.barMetaTitle.textContent = lesson.title;
-  els.barMetaSub.textContent = t('Lesson {n} of {total} · {steps} steps', { n: lessonNumber, total: lessons.length, steps: lesson.steps.length });
+  els.barMetaSub.textContent = lesson.extra ? t('Extra lesson · {n} steps', { n: lesson.steps.length })
+    : t('Lesson {n} of {total} · {steps} steps', { n: coreLessons.indexOf(lesson) + 1, total: coreLessons.length, steps: lesson.steps.length });
   els.stepper.innerHTML = lesson.steps.map((step, i) => {
     const n = i + 1;
     return `<button type="button" class="stepper__step ${n < stepIndex ? 'is-done' : ''} ${n === stepIndex ? 'is-current' : ''}" data-step="${n}" aria-label="${escapeHtml(t('Step {n}: {title}', { n, title: step.short || step.title }))}" ${n === stepIndex ? 'aria-current="step"' : ''}>
@@ -239,12 +256,12 @@ function renderStepper(lesson, stepIndex, lessonNumber) {
     </button>`;
   }).join('');
 
-  const atLastLesson = lessonNumber === lessons.length;
+  const atLastLesson = !nextLesson(lesson.id);
   const atLastStep = stepIndex === lesson.steps.length;
   els.next.innerHTML = atLastLesson && atLastStep
     ? `${t('Finish')} ${icon('flag', { size: 15 })}`
     : atLastStep ? `${t('Next lesson')} ${icon('arrow-right', { size: 15 })}` : `${t('Next')} ${icon('arrow-right', { size: 15 })}`;
-  els.prev.disabled = stepIndex === 1 && lessonNumber === 1;
+  els.prev.disabled = stepIndex === 1 && !prevLesson(lesson.id);
 
   requestAnimationFrame(() => {
     const active = els.stepper.querySelector('.is-current');
@@ -264,23 +281,23 @@ function update(route) {
 
   if (lessonChanged) {
     const chapter = getChapter(lesson.id);
-    const lessonNumber = getLessonIndex(lesson.id) + 1;
     els.title.textContent = lesson.title;
     els.summary.textContent = lesson.summary;
     els.crumbs.innerHTML = `
       <a class="crumbs__item crumbs__item--top" href="${lessonHash(fallback.id, 1)}" data-goto="${lessonHash(fallback.id, 1)}">${icon('book-open', { size: 14 })} ${t('Tutorials')}</a>
-      <span class="crumbs__item crumbs__item--chapter">${icon(chapter?.icon || 'layers', { size: 14 })} ${escapeHtml(chapter?.title || '')}</span>`;
+      <span class="crumbs__item crumbs__item--chapter">${icon(chapter?.icon || 'layers', { size: 14 })} ${escapeHtml(chapter?.title || '')}</span>
+      ${lesson.extra ? `<span class="extra-tag">${t('Extra')}</span>` : ''}`;
     els.lesson.classList.remove('is-fresh');
     void els.lesson.offsetWidth;
     els.lesson.classList.add('is-fresh');
     refreshToc(lesson);
-    renderStepper(lesson, stepIndex, lessonNumber);
+    renderStepper(lesson, stepIndex);
   }
 
   if (stepChanged) {
     renderStep(lesson, lesson.steps[stepIndex - 1], stepIndex);
     renderGoals(lesson, stepIndex);
-    if (!lessonChanged) renderStepper(lesson, stepIndex, getLessonIndex(lesson.id) + 1);
+    if (!lessonChanged) renderStepper(lesson, stepIndex);
     mountCurrentScene(lesson, lesson.steps[stepIndex - 1]);
     markVisited(lesson.id, stepIndex, lesson.steps.length);
     refreshToc(lesson);

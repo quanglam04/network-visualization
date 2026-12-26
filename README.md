@@ -4,10 +4,10 @@ An interactive, animated course that makes **computer networking** concepts visi
 
 ## What you get
 
-- **24 lessons / 7 chapters / 158 steps** covering the network from the link layer up to a complete web request.
+- **24 lessons / 7 chapters / 158 steps**: a **core path of 16 lessons** from the link layer up to a complete web request, and **8 extra lessons** (marked *Extra*) for readers who want to know more. The core path never depends on them.
 - **Thirteen custom scene engines**: isometric topologies, OSI/TCP-IP stacks, encapsulation animations, message-sequence diagrams, and nine interactive ones: a shared Wi-Fi room, a subnet explorer, Dijkstra’s algorithm on an editable map, a TCP congestion-window graph, a throughput calculator, an HTTP version race, a load balancer, a CDN comparison and a firewall rule list.
 - **Playground** — a Packet Lab where you choose destination, protocol and TTL, then watch each hop, NAT, TTL expiry and the packet inspector update.
-- **Exercises** — 36 multiple-choice questions with immediate explanations and a persisted best score.
+- **Exercises** — 36 multiple-choice questions, core and extra separately, with immediate explanations and a persisted best score.
 - **Reference** — searchable ports, CIDR table, OSI ↔ TCP/IP mapping, useful formulas, commands and a glossary.
 - **Search palette** (`Ctrl`/`Cmd` + `K`) across all lessons, every step and every page.
 - Responsive layout, reduced-motion support, keyboard navigation and light/dark themes.
@@ -39,6 +39,8 @@ npm run preview
 | The Transport Layer | TCP vs UDP · NAT & Port Forwarding · TCP: Handshake, Reliability & Teardown · TCP Congestion Control · Performance |
 | Network Security | Network Attacks · Firewalls & VPNs |
 | The Application Layer · Capstone | DNS · HTTP & TLS · HTTP/1.1, HTTP/2 & HTTP/3 · CDNs & Load Balancing · Life of a Web Request |
+
+Extra lessons: Routing Algorithms, IPv6, TCP Congestion Control, Performance, HTTP/1.1, HTTP/2 & HTTP/3, CDNs & Load Balancing, Network Attacks, Firewalls & VPNs. The list is `EXTRA` in `src/data/index.js`; to move a lesson, change it there.
 
 ## Keyboard
 

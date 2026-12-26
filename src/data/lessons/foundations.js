@@ -122,10 +122,10 @@ const whatIsANetwork = {
       blocks: [{ type: 'checklist', tone: 'green', items: [
         'Foundations — what a network is and how layered models work',
         'Link layer — Ethernet, switches, MAC addresses, ARP and Wi-Fi',
-        'Network layer — IP addresses, DHCP, routing, ICMP and IPv6',
-        'Transport & applications — TCP, UDP, NAT, performance, DNS, HTTP and TLS',
-        'Security — common attacks, firewalls and VPNs',
-        'Capstone — the full life of a web request'
+        'Network layer — IP addresses, DHCP, routing and ICMP',
+        'Transport & applications — TCP, UDP, NAT, DNS, HTTP and TLS',
+        'Capstone — the full life of a web request',
+        'Extra lessons — IPv6, performance, security and more, whenever you are curious'
       ] }],
       scene: l1Scene({ aria: 'The whole path from laptop to server, ready for the rest of the course', active: ['client', 'switch', 'router', 'cloud', 'server'], flows: l1Journey(6.0) })
     }

@@ -1,11 +1,15 @@
-import { questions } from '../data/quiz.js';
+import { coreQuestions, extraQuestions } from '../data/quiz.js';
 import { icon } from '../lib/icons.js';
 import { fmt, escapeHtml } from '../lib/text.js';
 import { getQuizState, saveQuizState } from '../lib/store.js';
 import { navigate } from '../lib/router.js';
 import { t } from '../i18n/index.js';
 
+const SETS = { core: coreQuestions, extra: extraQuestions };
+
 let root, els;
+let set = 'core';
+let questions = SETS[set];
 let index = 0;
 let selected = null;
 let answers = [];
@@ -17,9 +21,10 @@ function score() {
 }
 
 function resultTitle(s) {
-  if (s >= 11) return t('Networking pro!');
-  if (s >= 8) return t('Solid understanding.');
-  if (s >= 5) return t('A good start.');
+  const share = s / questions.length;
+  if (share >= 0.9) return t('Networking pro!');
+  if (share >= 0.65) return t('Solid understanding.');
+  if (share >= 0.4) return t('A good start.');
   return t('Keep going — the lessons are here to help.');
 }
 
@@ -72,16 +77,27 @@ function renderQuestion() {
 
 function finish() {
   const s = score();
-  const saved = getQuizState();
-  best = Math.max(Number(saved.best) || 0, s);
-  const answeredMap = {};
-  questions.forEach((q, i) => { answeredMap[i] = answers[i] === q.answer; });
-  saveQuizState({ best, answered: answeredMap });
+  best = Math.max(best, s);
+  saveQuizState({ ...getQuizState(), [set]: best });
   finished = true;
   renderResult();
 }
 
+function start(name) {
+  set = name;
+  questions = SETS[name];
+  best = Number(getQuizState()[name]) || 0;
+  index = 0; selected = null; answers = []; finished = false;
+  els.sets.querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.set === name);
+    b.setAttribute('aria-pressed', String(b.dataset.set === name));
+  });
+  renderQuestion();
+}
+
 function onClick(event) {
+  const chosen = event.target.closest('[data-set]')?.dataset.set;
+  if (chosen) { start(chosen); return; }
   const option = event.target.closest('[data-option]');
   if (option && selected === null) {
     selected = Number(option.dataset.option);
@@ -95,11 +111,7 @@ function onClick(event) {
     else { index += 1; selected = null; renderQuestion(); }
     return;
   }
-  if (action === 'retry') {
-    index = 0; selected = null; answers = []; finished = false;
-    renderQuestion();
-    return;
-  }
+  if (action === 'retry') { start(set); return; }
   if (action === 'lessons') navigate('#/what-is-a-network/1');
 }
 
@@ -112,23 +124,26 @@ export const exercisesView = {
           <header class="page-hero">
             <span class="page-kicker">${t('Check what you know')}</span>
             <h1>${t('Exercises')}</h1>
-            <p class="page-lead">${t('Twelve quick questions across the whole course. Feedback arrives immediately, with an explanation for every answer.')}</p>
+            <p class="page-lead">${t('Quick questions on the lessons. Feedback arrives immediately, with an explanation for every answer.')}</p>
           </header>
           <div class="quiz">
+            <div class="segmented quiz-sets" data-el="sets" role="group" aria-label="${t('Choose the questions')}">
+              <button type="button" data-set="core">${t('Core · {n} questions', { n: coreQuestions.length })}</button>
+              <button type="button" data-set="extra">${t('Extra · {n} questions', { n: extraQuestions.length })}</button>
+            </div>
             <div class="quiz-top"><div class="quiz-progress" data-el="progress"></div><span class="quiz-meta" data-el="meta"></span></div>
             <section class="card quiz-card" data-el="card"></section>
           </div>
         </main>
       </div>`;
     els = {
+      sets: root.querySelector('[data-el="sets"]'),
       progress: root.querySelector('[data-el="progress"]'),
       meta: root.querySelector('[data-el="meta"]'),
       card: root.querySelector('[data-el="card"]')
     };
     root.addEventListener('click', onClick);
-    best = Number(getQuizState().best) || 0;
-    index = 0; selected = null; answers = []; finished = false;
-    renderQuestion();
+    start('core');
   },
   update() {},
   destroy() {

@@ -68,8 +68,9 @@ export function resetProgress() {
 }
 
 /* ---------- quiz ---------- */
-export function getQuizState() { return read('quiz', { best: 0, answered: {} }); }
-export function saveQuizState(state) { write('quiz', state); }
+/* Best score per set of questions: { core, extra } */
+export function getQuizState() { return read('quizBest', {}); }
+export function saveQuizState(state) { write('quizBest', state); }
 
 /* ---------- last visited ---------- */
 export function getLastLesson() { return read('lastLesson', null); }

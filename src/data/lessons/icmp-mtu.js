@@ -245,7 +245,7 @@ export const icmpMtu = {
       title: 'ICMP and MTU, wrapped up',
       body: [
         'ICMP is the feedback channel of IP. Ping asks for an answer, traceroute provokes errors on purpose, and Path MTU Discovery listens for “too big”.',
-        'All of this was IPv4. Its successor, IPv6, keeps the same ideas but changes the addresses, and gives ICMP even more to do.'
+        'That completes the network layer: packets reach the right host, and you hear about it if they do not. Next we climb to Layer 4 and ask which *program* on that host should get them.'
       ],
       blocks: [
         {

@@ -134,7 +134,7 @@ const searchIndex = [
     const chapter = chapters.find((c) => c.lessons.some((l) => l.id === lesson.id));
     return {
       group: 'Lessons', title: lesson.title, sub: `${chapter?.title || t('Course')} · ${lesson.summary}`,
-      meta: t('{n} steps', { n: lesson.steps.length }), hash: lessonHash(lesson.id, 1), icon: chapterIcon[chapter?.id] || 'book-open'
+      meta: `${lesson.extra ? `${t('Extra')} · ` : ''}${t('{n} steps', { n: lesson.steps.length })}`, hash: lessonHash(lesson.id, 1), icon: chapterIcon[chapter?.id] || 'book-open'
     };
   }),
   ...lessons.flatMap((lesson) => lesson.steps.map((step, i) => ({

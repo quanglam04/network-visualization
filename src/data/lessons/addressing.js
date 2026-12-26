@@ -672,7 +672,7 @@ const routing = {
       short: 'Recap', kind: 'recap', title: 'Routing, wrapped up',
       body: [
         'Routers connect networks and forward packets one hop at a time. Each lookup uses longest prefix match against the routing table, TTL ticks down at every hop, and routing protocols keep the table fresh so traffic can flow around failures.',
-        'You now know how packets follow the tables from router to router. But who fills in those tables, and how do they find the best route? Next we look over the shoulder of OSPF and BGP.'
+        'You now know how packets find their way across the Internet. But what happens when one cannot be delivered, or is simply too big? Next we listen to what the network reports back.'
       ],
       blocks: [{ type: 'checklist', tone: 'green', items: [
         'A router forwards between networks using a routing table',

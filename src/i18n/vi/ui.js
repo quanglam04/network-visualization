@@ -62,7 +62,6 @@ const kinds = {
 const tutorials = {
   /* lesson page (views/tutorials.js) */
   'Course contents': 'Nội dung khóa học',
-  '{n} lessons · {steps} steps': '{n} bài · {steps} bước',
   'Close menu': 'Đóng mục lục',
   'Course progress': 'Tiến độ khóa học',
   'Animated lesson diagram': 'Sơ đồ động của bài học',
@@ -432,6 +431,20 @@ const airtime = {
   'Bars show the share of the airtime, numbers the real speed.': 'Thanh cho biết phần thời gian phát sóng, con số là tốc độ thật.'
 };
 
+const paths = {
+  'Extra': 'Mở rộng',
+  '{n} core lessons · {extra} extra': '{n} bài cơ bản · {extra} bài mở rộng',
+  'Enough for now?': 'Tạm đủ rồi?',
+  'Back to the core path: {title}': 'Quay lại lộ trình cơ bản: {title}',
+  'Curious? Extra lessons': 'Muốn tìm hiểu thêm? Bài mở rộng',
+  'Not needed for the lessons that follow.': 'Không bắt buộc để học các bài sau.',
+  'Extra lesson · {n} steps': 'Bài mở rộng · {n} bước',
+  'Quick questions on the lessons. Feedback arrives immediately, with an explanation for every answer.': 'Những câu hỏi ngắn về các bài học. Phản hồi hiện ngay, kèm giải thích cho mọi câu trả lời.',
+  'Choose the questions': 'Chọn bộ câu hỏi',
+  'Core · {n} questions': 'Cơ bản · {n} câu',
+  'Extra · {n} questions': 'Mở rộng · {n} câu'
+};
+
 const topology = {
   /* scenes/iso.js */
   'Animated network diagram': 'Sơ đồ mạng động'
@@ -534,7 +547,6 @@ const exercises = {
   'See results': 'Xem kết quả',
   'Next question': 'Câu tiếp theo',
   'Check what you know': 'Kiểm tra kiến thức',
-  'Twelve quick questions across the whole course. Feedback arrives immediately, with an explanation for every answer.': 'Mười hai câu hỏi nhanh trải khắp khóa học. Bạn nhận phản hồi ngay, kèm lời giải thích cho từng đáp án.'
 };
 
 const reference = {
@@ -549,4 +561,4 @@ const reference = {
   'Search reference': 'Tìm trong trang tra cứu'
 };
 
-export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...balancing, ...dijkstra, ...airtime, ...topology, ...playground, ...exercises, ...reference };
+export default { ...shell, ...kinds, ...tutorials, ...stack, ...encap, ...subnet, ...sequence, ...graphs, ...firewall, ...httprace, ...balancing, ...dijkstra, ...airtime, ...paths, ...topology, ...playground, ...exercises, ...reference };

@@ -108,7 +108,7 @@ const questionSource = [
     why: 'Without that message the sender never learns that its large packets are being dropped, so it keeps sending them.'
   },
   {
-    topic: 'IPv6',
+    topic: 'IPv6', extra: true,
     q: 'Which is the correct short form of 2001:0db8:0000:0000:0000:0000:0000:0010?',
     options: ['2001:db8::1', '2001:db8::10', '2001:db8::0:0::10', '2001:0db8:10'],
     answer: 1,
@@ -122,112 +122,112 @@ const questionSource = [
     why: 'The translation table maps each public port back to one private address and port.'
   },
   {
-    topic: 'Congestion control',
+    topic: 'Congestion control', extra: true,
     q: 'What does classic TCP do after three duplicate ACKs?',
     options: ['It closes the connection', 'It doubles its window', 'It resends the missing segment and halves its window', 'It switches to UDP'],
     answer: 2,
     why: 'Duplicate ACKs show that packets still arrive, so TCP repairs the gap at once and slows down only by half.'
   },
   {
-    topic: 'Performance',
+    topic: 'Performance', extra: true,
     q: 'A small page on a distant server loads slowly on a 1 Gbps line. What helps most?',
     options: ['A 2 Gbps line', 'A copy of the page closer to the user', 'Larger packets', 'A lower TTL'],
     answer: 1,
     why: 'The time goes into round trips, not into transferring bytes. A closer copy makes every round trip shorter.'
   },
   {
-    topic: 'Performance',
+    topic: 'Performance', extra: true,
     q: 'A 1 Gbps path has a round trip of 100 ms. How much data must be in flight to fill it?',
     options: ['1 KB', '64 KB', '12.5 MB', '1 GB'],
     answer: 2,
     why: 'Bandwidth × delay: 1,000,000,000 bits/s × 0.1 s = 100,000,000 bits = 12.5 MB.'
   },
   {
-    topic: 'Security',
+    topic: 'Security', extra: true,
     q: 'Someone on the same Wi-Fi uses ARP spoofing. What still protects the content of your banking session?',
     options: ['The Wi-Fi name', 'TLS', 'The TTL', 'The subnet mask'],
     answer: 1,
     why: 'The attacker can sit in the middle, but TLS encrypts the data and the certificate reveals a fake server.'
   },
   {
-    topic: 'Security',
+    topic: 'Security', extra: true,
     q: 'Why does DDoS amplification use UDP and not TCP?',
     options: ['UDP is encrypted', 'TCP packets are too small', 'UDP has no handshake that would reveal a forged source address', 'UDP has no port numbers'],
     answer: 2,
     why: 'With TCP, the forged sender would have to complete the handshake, and that answer goes to someone else.'
   },
   {
-    topic: 'Firewalls',
+    topic: 'Firewalls', extra: true,
     q: 'A rule list begins with “deny all”, followed by “allow port 443”. What happens to web traffic?',
     options: ['It is allowed', 'It is blocked', 'It is allowed only at night', 'It is encrypted'],
     answer: 1,
     why: 'Rules are read from the top and the first match decides, so the second rule is never reached.'
   },
   {
-    topic: 'VPN',
+    topic: 'VPN', extra: true,
     q: 'You use a VPN on hotel Wi-Fi. What can the hotel still see?',
     options: ['The pages you read', 'Your passwords', 'That you exchange encrypted data with the VPN gateway', 'The files on your computer'],
     answer: 2,
     why: 'The inner packet is encrypted. Only the outer packet, addressed to the gateway, is visible.'
   },
   {
-    topic: 'HTTP versions',
+    topic: 'HTTP versions', extra: true,
     q: 'What does multiplexing in HTTP/2 mean?',
     options: ['Every file gets its own TCP connection', 'Parts of many files share one connection', 'Files are sent twice for safety', 'The server chooses the fastest route'],
     answer: 1,
     why: 'HTTP/2 cuts messages into frames with a stream number, so that many files can be mixed on one connection.'
   },
   {
-    topic: 'HTTP versions',
+    topic: 'HTTP versions', extra: true,
     q: 'One packet of an HTTP/2 connection is lost. What has to wait?',
     options: ['Only the file in that packet', 'Nothing, HTTP/2 ignores losses', 'All files on the connection', 'Only the headers'],
     answer: 2,
     why: 'TCP delivers bytes strictly in order and does not know about files. QUIC, used by HTTP/3, delays only the affected stream.'
   },
   {
-    topic: 'HTTP versions',
+    topic: 'HTTP versions', extra: true,
     q: 'Why can HTTP/3 start one round trip earlier than HTTP/2?',
     options: ['It skips encryption', 'It uses shorter cables', 'QUIC sets up transport and TLS together', 'It does not need DNS'],
     answer: 2,
     why: 'With TCP, the handshake comes first and TLS after it. QUIC does both in the same round trip.'
   },
   {
-    topic: 'Load balancing',
+    topic: 'Load balancing', extra: true,
     q: 'One of three servers is much slower. Which method copes best?',
     options: ['Round robin', 'Least connections', 'Always the first server', 'A random port'],
     answer: 1,
     why: 'It gives the next request to the server with the least to do, so the slow one automatically gets fewer.'
   },
   {
-    topic: 'CDN',
+    topic: 'CDN', extra: true,
     q: 'Why does a CDN help even when the file is not in its cache?',
     options: ['It compresses every file to zero', 'Connection setup happens with a nearby server', 'The origin server becomes faster', 'It skips DNS'],
     answer: 1,
     why: 'TCP and TLS need only short round trips to the edge. A single trip goes to the origin, over a connection that is already open.'
   },
   {
-    topic: 'Caching',
+    topic: 'Caching', extra: true,
     q: 'What does “Cache-Control: no-cache” tell a cache?',
     options: ['Never store this answer', 'Delete all copies', 'Store it, but check with the server before using it', 'Store it forever'],
     answer: 2,
     why: 'The name is misleading. Only no-store forbids keeping a copy.'
   },
   {
-    topic: 'Routing algorithms',
+    topic: 'Routing algorithms', extra: true,
     q: 'In Dijkstra’s algorithm, which router is finished next?',
     options: ['The one with the most links', 'The open one with the lowest known cost', 'The one with the fewest hops', 'The one found last'],
     answer: 1,
     why: 'All other open routers are at least as expensive, so no detour through them can make it cheaper.'
   },
   {
-    topic: 'Routing algorithms',
+    topic: 'Routing algorithms', extra: true,
     q: 'How does BGP avoid routing loops?',
     options: ['It counts to 16', 'It uses TTL only', 'A network discards announcements that already contain its own number', 'It asks the DNS root'],
     answer: 2,
     why: 'Every network adds its number to the AS path. Seeing your own number means the announcement has come back to you.'
   },
   {
-    topic: 'BGP',
+    topic: 'BGP', extra: true,
     q: 'A network wrongly announces a /24 out of someone else’s /22. Why does traffic follow it?',
     options: ['Its path is always shorter', 'The longest prefix wins', '/24 is an older format', 'BGP prefers small networks'],
     answer: 1,
@@ -257,3 +257,5 @@ const questionSource = [
 ];
 
 export const questions = localize(questionSource, forLang(viQuiz));
+export const coreQuestions = questions.filter((q) => !q.extra);
+export const extraQuestions = questions.filter((q) => q.extra);
